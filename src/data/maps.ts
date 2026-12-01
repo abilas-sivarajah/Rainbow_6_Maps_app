@@ -19,12 +19,17 @@ interface MapMeta {
   location?: string;
   playlists?: string[];
   accent?: string;
+  layoutChangedIn?: string;
 }
 
+// layoutChangedIn: Ubisofts "Targeted Map Updates" — Villa (Y11S3: Esszimmer/
+// Küche-Site in den Keller verlegt), Bank (Y11S4: neuer Bereich hinter dem
+// Gebäude, Treppe Back Alley → Terrace, mehr Deckung auf der Terrasse). Die
+// Etagenpläne hier zeigen noch den alten Stand, bis neue gerendert sind.
 const META: MapMeta[] = [
   { id: "oregon", name: "Oregon", location: "Oregon, USA", playlists: ["Ranked", "Standard"], accent: "#ff7a1a" },
-  { id: "bank", name: "Bank", location: "Los Angeles, USA", playlists: ["Ranked", "Standard"], accent: "#4aa3ff" },
-  { id: "villa", name: "Villa", location: "Italien", playlists: ["Ranked", "Standard"], accent: "#e0b64a" },
+  { id: "bank", name: "Bank", location: "Los Angeles, USA", playlists: ["Ranked", "Standard"], accent: "#4aa3ff", layoutChangedIn: "Y11S4" },
+  { id: "villa", name: "Villa", location: "Italien", playlists: ["Ranked", "Standard"], accent: "#e0b64a", layoutChangedIn: "Y11S3" },
   { id: "club", name: "Clubhouse", location: "Deutschland", playlists: ["Ranked", "Standard"], accent: "#c0392b" },
   { id: "kafe", name: "Kafe Dostoyevsky", location: "Moskau, Russland", playlists: ["Ranked", "Standard"], accent: "#d35400" },
   { id: "border", name: "Border", location: "Naher Osten", playlists: ["Ranked", "Standard"], accent: "#16a085" },

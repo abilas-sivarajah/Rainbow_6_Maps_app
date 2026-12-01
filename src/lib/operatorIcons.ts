@@ -75,5 +75,7 @@ export const OPERATOR_ICONS: Record<string, string> = {
   "glaz": "https://i.imgur.com/7vFvnxZ.png",
   "tachanka": "https://i.imgur.com/VTUCIZH.png",
   "kapkan": "https://i.imgur.com/YHj9igl.png",
-  "recruit": "https://i.imgur.com/PSVGuqT.png"
+  "recruit": "https://i.imgur.com/PSVGuqT.png",
+  // Y11S3 (Operation Split Fire) — offizielles Badge vom Ubisoft-CDN
+  "noor": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6DHgKOCoB9bcrQJiOjvQad/8b60ed79e3ce1dd3a352a0d1018cc604/r6s-operators-badge-noor.png"
 };

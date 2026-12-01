@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { maps } from "@/data/maps";
+import { asset } from "@/data/r6";
 
 interface PlayerStat {
   username: string;
@@ -104,7 +105,13 @@ function onOpIconError(e: React.SyntheticEvent<HTMLImageElement>, name: string) 
 }
 
 export function ReplayScorecard({ data }: ReplayScorecardProps) {
-  const { t, language } = useLanguage();
+  const { t, language, operators } = useLanguage();
+
+  // Icon aus den Operator-Daten (lokal oder CDN, z. B. Noor); sonst Konvention.
+  const opIconFor = (slug: string) => {
+    const op = operators.find((o) => o.slug === slug || getOperatorSlug(o.name) === slug);
+    return asset(op?.icon) ?? `/img/operators/${slug}_icon.png`;
+  };
   const [selectedRoundIdx, setSelectedRoundIdx] = useState(0);
 
   const round = data.rounds[selectedRoundIdx];
@@ -259,7 +266,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
                 <tbody className="divide-y divide-border/40">
                   {round.teamBlue.map((player) => {
                     const opSlug = getOperatorSlug(player.operator);
-                    const opIcon = `/img/operators/${opSlug}_icon.png`;
+                    const opIcon = opIconFor(opSlug);
                     
                     return (
                       <tr key={player.username} className="hover:bg-surface-2/20">
@@ -268,10 +275,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
                             src={opIcon} 
                             alt={player.operator} 
                             className="h-8 w-8 rounded bg-surface-2 p-0.5 object-contain"
-                            onError={(e) => {
-                              // Fallback if image not found
-                              (e.target as HTMLImageElement).src = "/icons/operator-recruit.png";
-                            }}
+                            onError={(e) => onOpIconError(e, player.operator)}
                           />
                           <span className="font-bold truncate max-w-[120px] md:max-w-[180px]">{player.username}</span>
                         </td>
@@ -319,7 +323,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
                 <tbody className="divide-y divide-border/40">
                   {round.teamOrange.map((player) => {
                     const opSlug = getOperatorSlug(player.operator);
-                    const opIcon = `/img/operators/${opSlug}_icon.png`;
+                    const opIcon = opIconFor(opSlug);
                     
                     return (
                       <tr key={player.username} className="hover:bg-surface-2/20">

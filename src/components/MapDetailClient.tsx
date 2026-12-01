@@ -39,6 +39,12 @@ export function MapDetailClient({ id }: { id: string }) {
         </div>
       </div>
 
+      {map.layoutChangedIn && (
+        <p className="mb-4 rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-sm text-text">
+          ⚠️ {t("maps.layoutOutdated", { season: map.layoutChangedIn })}
+        </p>
+      )}
+
       <MapFloorViewer map={map} />
 
       <p className="mt-3 text-sm text-muted">

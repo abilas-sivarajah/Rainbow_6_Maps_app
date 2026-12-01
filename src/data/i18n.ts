@@ -591,6 +591,11 @@ export const UI_TRANSLATIONS = {
     en: "Switch floors using the bar at the top of the viewer.",
     fr: "Basculez d'étage en utilisant la barre en haut du visualiseur."
   },
+  "maps.layoutOutdated": {
+    de: "Hinweis: Ubisoft hat den Grundriss dieser Map mit {season} überarbeitet. Die Etagenpläne hier zeigen noch den Stand davor.",
+    en: "Note: Ubisoft reworked this map's layout in {season}. The floor plans here still show the previous layout.",
+    fr: "Remarque : Ubisoft a retravaillé le plan de cette carte en {season}. Les plans d'étage affichés ici montrent encore l'ancienne version."
+  },
   "maps.zoomIn": {
     de: "Vergrößern",
     en: "Zoom in",

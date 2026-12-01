@@ -39,8 +39,11 @@ export const gadgets: Gadget[] = data.gadgets;
  * um (z.B. "img/operators/ash_render.png" → "/img/operators/ash_render.png").
  * Die Bilddateien müssen dafür unter public/ liegen.
  */
-export function asset(path?: string): string | undefined {
+export function asset(path?: string | null): string | undefined {
   if (!path) return undefined;
+  // Absolute URLs (z. B. Bilder neuer Inhalte direkt vom Ubisoft-CDN, für die
+  // es noch keine lokale Kopie unter public/ gibt) unverändert durchreichen.
+  if (/^https?:\/\//i.test(path)) return path;
   return "/" + path.replace(/^\/+/, "");
 }
 

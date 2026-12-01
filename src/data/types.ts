@@ -116,4 +116,7 @@ export interface GameMap {
   description?: string;
   /** Akzentfarbe für die Übersichtskarte (Hex) */
   accent?: string;
+  /** Season, in der Ubisoft den Grundriss geändert hat, ohne dass unsere
+   *  Etagenpläne schon aktualisiert sind (z. B. "Y11S4"). Zeigt einen Hinweis. */
+  layoutChangedIn?: string;
 }

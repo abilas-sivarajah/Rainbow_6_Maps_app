@@ -1,21 +1,22 @@
 {
   "meta": {
-    "generated": "2026-07-16",
+    "generated": "2026-12-01",
     "sources": {
-      "operators": "Offizielle Ubisoft-Website (rainbow-six/siege)",
+      "operators": "Offizielle Ubisoft-Website (rainbow-six/siege), Abgleich 01.12.2026",
       "weaponStats": "Rainbow Six Wiki (Fandom) – inoffiziell, patch-abhängig",
       "weaponDescriptions": "R6Calls App",
-      "maps": "R6Calls App"
+      "maps": "R6Calls App",
+      "patches": "Ubisoft Patch Notes & Designer's Notes Y11S3–Y11S4 (Steam-Ankündigungen)"
     },
     "counts": {
-      "operators": 77,
-      "weapons": 118,
+      "operators": 78,
+      "weapons": 119,
       "gadgets": 14,
-      "abilities": 73,
+      "abilities": 74,
       "maps": 29
     },
     "note": "Bilder-Pfade (image/icon) sind relativ zum Ordner ubisoft/. Biografien wurden auf Wunsch weggelassen.",
-    "patchLevel": "Y11S2.2 (14.07.2026)"
+    "patchLevel": "Y11S4 (01.12.2026)"
   },
   "operators": [
     {
@@ -23,16 +24,16 @@
       "slug": "ace",
       "realName": "Håvard Haugland",
       "side": "attacker",
-      "health": 110,
-      "speed": 2,
-      "armor": 2,
+      "health": 125,
+      "speed": 1,
+      "armor": 3,
       "difficulty": 1,
       "faction": "Nighthaven",
       "squad": [
         "nighthaven"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "Anti-Gadget"
       ],
       "dateOfBirth": "March 15th (Age 33)",
@@ -59,12 +60,6 @@
           "image": "img/loadout/P9.png"
         },
         {
-          "name": "Breach Charge",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Breach Charge.png"
-        },
-        {
           "name": "Claymore",
           "slot": "gadget",
           "subtype": null,
@@ -75,6 +70,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/S.E.L.M.A. AQUA BREACHER.png"
+        },
+        {
+          "name": "Betäubungsgranate",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Stun Grenade.png"
         }
       ],
       "image": "img/operators/ace_render.webp",
@@ -167,7 +168,7 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "May 6th (Age 48)",
       "placeOfBirth": "Cojata, Peru",
@@ -205,7 +206,7 @@
           "image": "img/loadout/Stun Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -242,7 +243,7 @@
         "nighthaven"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Anti-Gadget"
       ],
       "dateOfBirth": "August 9th (Age 42)",
@@ -306,7 +307,7 @@
         "redhammer"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "an vorderster Front"
       ],
       "dateOfBirth": "December 24th (Age 33)",
@@ -339,7 +340,7 @@
           "image": "img/loadout/M45 MEUSOC.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -376,7 +377,7 @@
         "viperstrike"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Unterstützung"
       ],
       "dateOfBirth": "September 6th (Age 28)",
@@ -440,9 +441,9 @@
         "wolfguard"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Anti-Gadget",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "August 13th (Age 42)",
       "placeOfBirth": "Berlin, Germany",
@@ -484,6 +485,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Shock Wire.png"
+        },
+        {
+          "name": "Keratos .357",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/Keratos .357.png"
         }
       ],
       "image": "img/operators/bandit_render.webp",
@@ -505,7 +512,7 @@
         "redhammer"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "an vorderster Front"
       ],
       "dateOfBirth": "March 12th (Age 32)",
@@ -564,7 +571,7 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "April 2nd (Age 37)",
       "placeOfBirth": "Bremen, Germany",
@@ -590,7 +597,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -691,13 +698,13 @@
         "redhammer"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "Unterstützung"
       ],
       "dateOfBirth": "August 20th (Age 36)",
       "placeOfBirth": "Montreal, QC",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "Unter dem Lauf montierte 12-Gauge-Schrotflinte mit einer Kapazität von vier Schuss, die zusammen mit einem Sturmgewehr verwendet wird.\nMit dem Skeleton Key kann der Bediener einfach und effizient zwischen seinem Standard-Sturmgewehr und einer Durchbruchsschrotflinte wechseln.",
+      "abilityDescription": "Unter dem Lauf montierte 12-Gauge-Schrotflinte mit einer Kapazität von vier Schuss, die zusammen mit einem Sturmgewehr verwendet wird.\nMit dem Skeleton Key kann der Operator einfach und effizient zwischen seinem Standard-Sturmgewehr und einer Durchbruchsschrotflinte wechseln.",
       "loadout": [
         {
           "name": "C8-SFW",
@@ -756,7 +763,7 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "November 17th (Age 49)",
       "placeOfBirth": "Rio de Janeiro, Brazil (Nova Iguaçu)",
@@ -800,7 +807,7 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -837,7 +844,7 @@
         "wolfguard"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Unterstützung"
       ],
       "dateOfBirth": "September 20th (Age 36)",
@@ -1052,7 +1059,7 @@
       "squad": null,
       "roles": [
         "Intel",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "December 24th (Age 51)",
       "placeOfBirth": "Birmingham, Alabama",
@@ -1084,7 +1091,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -1115,7 +1122,7 @@
         "nighthaven"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Massenkontrolle"
       ],
       "dateOfBirth": "November 30th (Age 38)",
@@ -1190,7 +1197,7 @@
       "dateOfBirth": "September 16th (Age 39)",
       "placeOfBirth": "Paris, France",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "- Handpistole mit Abzug\n- 1 mg Adrenalin in einer Kochsalzlösung\n- Die Pistole wird von einem unter Druck stehenden CO2-Kanister angetrieben",
+      "abilityDescription": "E-HEAL Monitor (Y11S4-Remaster, ersetzt die Stim-Pistole): Jedes Teammitglied startet mit einem Heilpflaster, das Doc aus der Ferne aktiviert – immer nur eines gleichzeitig – für Heilung über Zeit oder eine Wiederbelebung aus der Distanz. Solange ein Pflaster aktiv ist, wird ein niedergestreckter Mitspieler nicht sofort eliminiert (außer durch Kopftreffer).\n- Selbstheilung von 0 auf 100 HP: 5 s\n- Selbst-Wiederbelebung: 4 s, danach 100 HP\n- Unterstützte Wiederbelebung von Mitspielern: 2,1 s\n- Wird Doc eliminiert, fällt seine Unterstützung weg",
       "loadout": [
         {
           "name": "MP5",
@@ -1235,16 +1242,16 @@
           "image": "img/loadout/Barbed Wire.png"
         },
         {
-          "name": "Stim Pistol",
-          "slot": "unique-ability",
-          "subtype": null,
-          "image": "img/loadout/Stim Pistol.png"
-        },
-        {
           "name": "Bailiff 410",
           "slot": "secondary",
           "subtype": "HANDGUN",
           "image": "img/loadout/Bailiff 410.png"
+        },
+        {
+          "name": "E-HEAL Monitor",
+          "slot": "unique-ability",
+          "subtype": null,
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1egCO7piZjfJHUOkNVX9dr/85e34cea98a8f40bf1df9ace1f571e94/r6s-operator-ability-doc_2.png"
         }
       ],
       "image": "img/operators/doc_render.webp",
@@ -1267,7 +1274,7 @@
       ],
       "roles": [
         "Intel",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "February 2nd (Age 29)",
       "placeOfBirth": "Seoul, South Korea",
@@ -1323,10 +1330,10 @@
           "image": "img/loadout/C75 Auto.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
-          "image": "img/loadout/Impact EMP Grenade.png"
+          "image": "img/loadout/Breach Charge.png"
         }
       ],
       "image": "img/operators/dokkaebi_render.webp",
@@ -1558,7 +1565,7 @@
       "dateOfBirth": "June 7th (Age 27)",
       "placeOfBirth": "Gomel, Belarus",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "Finkas Adrenal Surge aktiviert vorinjizierte Nanobots aus Zink in den Bedienern und gibt einen pharmakologischen Cocktail in ihr System ab, wo das Zink als Nährstoff absorbiert wird. Diese Naniten geben ihrem Team einen kurzen HP-Boost, sie helfen Verbündeten, aus DBNO herauszukommen, und sie stabilisieren das Ziel des Teams. Sie ist die Einzige, die in der Lage ist, die Naniten auf bestimmte Operatoren zuzuschneiden.",
+      "abilityDescription": "Finkas Adrenal Surge aktiviert vorinjizierte Nanobots aus Zink in den Operatoren und gibt einen pharmakologischen Cocktail in ihr System ab, wo das Zink als Nährstoff absorbiert wird. Diese Naniten geben ihrem Team einen kurzen HP-Boost, sie helfen Verbündeten, aus DBNO herauszukommen, und sie stabilisieren das Ziel des Teams. Sie ist die Einzige, die in der Lage ist, die Naniten auf bestimmte Operatoren zuzuschneiden.",
       "loadout": [
         {
           "name": "6P41",
@@ -1704,13 +1711,13 @@
         "wolfguard"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller"
       ],
       "dateOfBirth": "May 4th (Age 32)",
       "placeOfBirth": "Vancouver, British Columbia",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "Die Gummimatte und die verdeckten Metallbacken sind verschraubt. Wenn die Druckplatte aktiviert wird, werden zwei Backensätze auf Knöchel- und Schienbeinhöhe ausgefahren und die Person an ihrem Platz fixiert.\nBediener, die auf eine Willkommensmatte fallen, können diese selbst oder mit Hilfe eines Teamkollegen von ihrem Bein entfernen.",
+      "abilityDescription": "Die Gummimatte und die verdeckten Metallbacken sind verschraubt. Wenn die Druckplatte aktiviert wird, werden zwei Backensätze auf Knöchel- und Schienbeinhöhe ausgefahren und die Person an ihrem Platz fixiert.\nOperatoren, die auf eine Willkommensmatte fallen, können diese selbst oder mit Hilfe eines Teamkollegen von ihrem Bein entfernen.",
       "loadout": [
         {
           "name": "Super 90",
@@ -1812,13 +1819,13 @@
           "image": "img/loadout/GSh-18.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -1857,7 +1864,7 @@
       "roles": [
         "Intel",
         "Unterstützung",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "July 2nd (Age 30)",
       "placeOfBirth": "Vladivostok, Russia",
@@ -1932,7 +1939,7 @@
         "redhammer"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller"
       ],
       "dateOfBirth": "June 20th (Age 31)",
@@ -2003,7 +2010,7 @@
       ],
       "roles": [
         "Unterstützung",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "August 5th (Age 36)",
       "placeOfBirth": "Longreach, Central Queensland, Australia",
@@ -2078,7 +2085,7 @@
         "nighthaven"
       ],
       "roles": [
-        "Kartensteuerung",
+        "Kartenkontrolle",
         "an vorderster Front"
       ],
       "dateOfBirth": "April 5th (Age 39)",
@@ -2117,7 +2124,7 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -2154,7 +2161,7 @@
         "viperstrike"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "an vorderster Front"
       ],
       "dateOfBirth": "July 12th (Age 34)",
@@ -2193,7 +2200,7 @@
           "image": "img/loadout/P229.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2339,7 +2346,7 @@
           "image": "img/loadout/P12.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2383,7 +2390,7 @@
       ],
       "roles": [
         "Intel",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "February 29th (Age 49)",
       "placeOfBirth": "Ceuta, Spain",
@@ -2437,6 +2444,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Eyenox Model III.png"
+        },
+        {
+          "name": "Splittergranate",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Frag Grenade.png"
         }
       ],
       "image": "img/operators/jackal_render.webp",
@@ -2501,6 +2514,18 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/ACTIVE DEFENSE.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
+        },
+        {
+          "name": "P-10C",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/P-10C.png"
         }
       ],
       "image": "img/operators/jager_render.webp",
@@ -2522,7 +2547,7 @@
         "redhammer"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Anti-Gadget"
       ],
       "dateOfBirth": "June 26th (Age 58)",
@@ -2631,7 +2656,7 @@
           "image": "img/loadout/P226 Mk 25.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2674,9 +2699,9 @@
         "redhammer"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "May 14th (Age 38)",
       "placeOfBirth": "Kovrov, Russia",
@@ -2745,7 +2770,7 @@
         "ghosteyes"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller"
       ],
       "dateOfBirth": "July 2nd (Age 44)",
@@ -2788,12 +2813,6 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/GU.png"
-        },
-        {
-          "name": "Super Shorty",
-          "slot": "secondary",
-          "subtype": "SHOTGUN",
-          "image": "img/loadout/Super Shorty.png"
         }
       ],
       "image": "img/operators/lesion_render.webp",
@@ -2816,7 +2835,7 @@
       ],
       "roles": [
         "Intel",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "August 29th (Age 31)",
       "placeOfBirth": "Toulouse, France",
@@ -2973,7 +2992,7 @@
         "ghosteyes"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "an vorderster Front"
       ],
       "dateOfBirth": "April 20th (Age 36)",
@@ -3016,12 +3035,6 @@
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Claymore.png"
-        },
-        {
-          "name": "Smoke Grenade",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Smoke Grenade.png"
         },
         {
           "name": "Stun Grenade",
@@ -3228,7 +3241,7 @@
           "image": "img/loadout/LFP586.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -3338,9 +3351,9 @@
       "slug": "mute",
       "realName": "Mark R. Chandar",
       "side": "defender",
-      "health": 125,
-      "speed": 1,
-      "armor": 3,
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
       "difficulty": 1,
       "faction": "SAS",
       "squad": [
@@ -3349,7 +3362,7 @@
       "roles": [
         "Anti-Gadget",
         "Massenkontrolle",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "October 11th (Age 25)",
       "placeOfBirth": "York, England",
@@ -3419,12 +3432,12 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "[REDACTED]",
       "placeOfBirth": "[REDACTED]",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "Der HEL ist ein Handschuhaufsatz, der bei Aktivierung die Umgebungsgeräusche reduziert und ihr Bild vor den Beobachtungsgeräten der Gegner verbirgt. Drohnen, kugelsichere Kameras, böse Augen und mehr werden daher nicht in der Lage sein, Nøkks Anwesenheit zu registrieren, während sie unbemerkt durch die Karte streift. Ihre Schritte werden verstummt, während sie sich ungehört an gegnerische Bediener heranpirscht. Das Umherstreifen wird für die Verteidiger riskanter denn je sein, da sich Nøkk hinter jeder Ecke verstecken oder, schlimmer noch, sich direkt hinter sie schleichen könnte.",
+      "abilityDescription": "Der HEL ist ein Handschuhaufsatz, der bei Aktivierung die Umgebungsgeräusche reduziert und ihr Bild vor den Beobachtungsgeräten der Gegner verbirgt. Drohnen, kugelsichere Kameras, böse Augen und mehr werden daher nicht in der Lage sein, Nøkks Anwesenheit zu registrieren, während sie unbemerkt durch die Karte streift. Ihre Schritte werden verstummt, während sie sich ungehört an gegnerische Operatoren heranpirscht. Das Umherstreifen wird für die Verteidiger riskanter denn je sein, da sich Nøkk hinter jeder Ecke verstecken oder, schlimmer noch, sich direkt hinter sie schleichen könnte.",
       "loadout": [
         {
           "name": "FMG-9",
@@ -3457,7 +3470,7 @@
           "image": "img/loadout/D-50.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -3501,7 +3514,7 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "July 27th (Age 39)",
       "placeOfBirth": "Marrakesh, Morocco",
@@ -3533,7 +3546,7 @@
           "image": "img/loadout/.44 MAG SEMI-AUTO.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -3555,6 +3568,74 @@
       "icon": "img/operators/nomad_icon.png",
       "quote": "\"Deep down in my veins, I knew I had to travel. Now that I have, I'm certain I haven't travelled enough.\"",
       "organization": "GSAC"
+    },
+    {
+      "name": "Noor",
+      "slug": "noor",
+      "realName": "Ahmed Murad",
+      "side": "defender",
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
+      "difficulty": 2,
+      "faction": null,
+      "squad": [],
+      "roles": [
+        "Anti-Entry",
+        "Massenkontrolle"
+      ],
+      "dateOfBirth": "April 3rd (Age 28)",
+      "placeOfBirth": "Beni Suef, Egypt",
+      "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
+      "abilityDescription": "Horus Lance Launcher: verschießt bis zu 5 Lanzen, die sich durch Schilde und zerstörbare Flächen bohren – auch durch Böden, Decken und aus Nachbarräumen – und dann auf beiden Seiten in Flammen aufgehen. Gemacht gegen Schild-Operator und zum Verhindern von Plants; wirkt auch gegen Geräte wie Castles Panzerplatten und Azamis Kiba-Barrieren.\n- Seit Y11S3.2: 1,5 s Bohrzeit, 80 Aufprallschaden, voller Guard-Break bei Schilden, 0,4 s Ziehzeit",
+      "loadout": [
+        {
+          "name": "Commando 9",
+          "slot": "primary",
+          "subtype": "ASSAULT RIFLE",
+          "image": "img/loadout/Commando 9.png"
+        },
+        {
+          "name": "ALDA 5.56",
+          "slot": "primary",
+          "subtype": "Light Machine Gun",
+          "image": "img/loadout/ALDA 5.56.png"
+        },
+        {
+          "name": "1911 TACOPS",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/1911 TACOPS.png"
+        },
+        {
+          "name": "Bailiff 410",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/Bailiff 410.png"
+        },
+        {
+          "name": "Einsatzbarer Schild",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Deployable Shield.png"
+        },
+        {
+          "name": "Stacheldraht",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Barbed Wire.png"
+        },
+        {
+          "name": "Horus Lance Launcher",
+          "slot": "unique-ability",
+          "subtype": null,
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/21hoh2eaTzyLTinbMPi3MY/8a567039b4858d0c88f0227785282eef/r6s-operator-ability-noor.png"
+        }
+      ],
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1STehR7C0Oqrcg3Vq4kCHK/4b3f6af650dad93057129de3866a73ac/r6s-operator-noor.png",
+      "icon": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6DHgKOCoB9bcrQJiOjvQad/8b60ed79e3ce1dd3a352a0d1018cc604/r6s-operators-badge-noor.png",
+      "quote": null,
+      "organization": null
     },
     {
       "name": "Oryx",
@@ -3798,7 +3879,7 @@
       ],
       "roles": [
         "Anti-Gadget",
-        "Verstoß"
+        "Durchbruch"
       ],
       "dateOfBirth": "April 25 (37 years)",
       "placeOfBirth": "Busan, South Korea",
@@ -3862,7 +3943,7 @@
       ],
       "roles": [
         "Unterstützung",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "May 11th (Age 29)",
       "placeOfBirth": "Christchurch, New Zealand",
@@ -3900,7 +3981,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -3910,6 +3991,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/D.O.M. Panel Launcher.png"
+        },
+        {
+          "name": "XK23",
+          "slot": "primary",
+          "subtype": null,
+          "image": "img/loadout/XK23.png"
         }
       ],
       "image": "img/operators/rauora_render.webp",
@@ -3987,16 +4074,16 @@
           "image": "img/loadout/Impact Grenade.png"
         },
         {
-          "name": "Observation Blocker",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Observation Blocker.png"
-        },
-        {
           "name": "Armor Pack",
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Armor Pack.png"
+        },
+        {
+          "name": "Nitrozelle",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Nitro Cell.png"
         }
       ],
       "image": "img/operators/rook_render.webp",
@@ -4019,7 +4106,7 @@
       ],
       "roles": [
         "Unterstützung",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "March 3rd (Age 30)",
       "placeOfBirth": "Brussels, Belgium",
@@ -4057,7 +4144,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -4067,6 +4154,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/R.O.U. Projector System.png"
+        },
+        {
+          "name": "XK23",
+          "slot": "primary",
+          "subtype": null,
+          "image": "img/loadout/XK23.png"
         }
       ],
       "image": "img/operators/sens_render.webp",
@@ -4087,7 +4180,7 @@
       "squad": null,
       "roles": [
         "Unterstützung",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "Undefined",
       "placeOfBirth": "Undefined",
@@ -4244,9 +4337,9 @@
         "redhammer"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "Anti-Gadget",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "April 2nd (Age 35)",
       "placeOfBirth": "John O’Groats, Scotland",
@@ -4321,9 +4414,9 @@
         "nighthaven"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "May 14th (Age 36)",
       "placeOfBirth": "London, England (King's Cross)",
@@ -4371,6 +4464,12 @@
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/PROXIMITY ALARM.png"
+        },
+        {
+          "name": "Einsatzbarer Schild",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Deployable Shield.png"
         }
       ],
       "image": "img/operators/smoke_render.webp",
@@ -4441,7 +4540,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4499,12 +4598,6 @@
           "image": "img/loadout/SMG-11.png"
         },
         {
-          "name": "Bulletproof camera",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Bulletproof camera.png"
-        },
-        {
           "name": "PROXIMITY ALARM",
           "slot": "gadget",
           "subtype": null,
@@ -4515,6 +4608,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Spec-IO Electro-Sensor.png"
+        },
+        {
+          "name": "Aufprallgranate",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Impact Grenade.png"
         }
       ],
       "image": "img/operators/solis_render.webp",
@@ -4535,7 +4634,7 @@
       "squad": null,
       "roles": [
         "Unterstützung",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "Undefined",
       "placeOfBirth": "Undefined",
@@ -4573,7 +4672,7 @@
           "image": "img/loadout/ITA12S.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4591,7 +4690,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -4634,7 +4733,7 @@
         "redhammer"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Massenkontrolle"
       ],
       "dateOfBirth": "November 3rd (Age 48)",
@@ -4710,7 +4809,7 @@
       "health": 125,
       "speed": 1,
       "armor": 3,
-      "difficulty": 1,
+      "difficulty": 2,
       "faction": "SAS",
       "squad": [
         "viperstrike"
@@ -4755,7 +4854,7 @@
           "image": "img/loadout/P226 Mk 25.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4792,9 +4891,9 @@
         "redhammer"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "Unterstützung",
-        "Starter-Betreiber"
+        "Starter-Operator"
       ],
       "dateOfBirth": "March 14th (Age 35)",
       "placeOfBirth": "Plano, Texas",
@@ -4869,7 +4968,7 @@
         "redhammer"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Fallensteller"
       ],
       "dateOfBirth": "June 18  (Age 28)",
@@ -4944,7 +5043,7 @@
       "dateOfBirth": "April 1st (Age 36)",
       "placeOfBirth": "Nakoda Territories",
       "ability": "EINZIGARTIGE FÄHIGKEITEN UND EINZIGARTIGER SPIELSTIL",
-      "abilityDescription": "Beim Einsatz am Boden dient die Kóna-Station als Sicherheitspunkt für verletzte und niedergeschlagene Bediener. Sie müssen sich lediglich dem Gerät nähern und die Kóna-Station erhöht automatisch die HP des Operators oder bietet eine Wiederbelebung an.",
+      "abilityDescription": "Beim Einsatz am Boden dient die Kóna-Station als Sicherheitspunkt für verletzte und niedergeschlagene Operatoren. Sie müssen sich lediglich dem Gerät nähern und die Kóna-Station erhöht automatisch die HP des Operators oder bietet eine Wiederbelebung an.\n\nY11S4: bis zu 4 Ladungen (vorher 3) und 10 s zwischen den Schüssen (vorher 15 s). Ein Kóna-Schuss entfernt jetzt Betäubungs- und Erschütterungseffekte und schützt 1,5 s lang davor.",
       "loadout": [
         {
           "name": "SPAS-15",
@@ -4999,6 +5098,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/KÓNA STATION.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
         }
       ],
       "image": "img/operators/thunderbird_render.webp",
@@ -5020,7 +5125,7 @@
         "wolfguard"
       ],
       "roles": [
-        "Anti-Eintritt",
+        "Anti-Entry",
         "Anti-Gadget"
       ],
       "dateOfBirth": "November 24th (Age 35)",
@@ -5203,6 +5308,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Black Eye.png"
+        },
+        {
+          "name": "Glaive-12",
+          "slot": "secondary",
+          "subtype": null,
+          "image": "img/loadout/Glaive-12.png"
         }
       ],
       "image": "img/operators/valkyrie_render.webp",
@@ -5431,6 +5542,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Glance Smart Glasses.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
         }
       ],
       "image": "img/operators/warden_render.webp",
@@ -5453,7 +5570,7 @@
       ],
       "roles": [
         "an vorderster Front",
-        "Kartensteuerung"
+        "Kartenkontrolle"
       ],
       "dateOfBirth": "May 12th (Age 33)",
       "placeOfBirth": "Central District, Hong Kong, China",
@@ -5485,7 +5602,7 @@
           "image": "img/loadout/Reaper MK2.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5555,7 +5672,7 @@
           "image": "img/loadout/Gonne-6.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5583,16 +5700,16 @@
       "slug": "zofia",
       "realName": "Zofia Bosak",
       "side": "attacker",
-      "health": 125,
-      "speed": 1,
-      "armor": 3,
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
       "difficulty": 1,
       "faction": "G.R.O.M",
       "squad": [
         "ghosteyes"
       ],
       "roles": [
-        "Verstoß",
+        "Durchbruch",
         "Anti-Gadget"
       ],
       "dateOfBirth": "January 28th (Age 36)",
@@ -5625,7 +5742,7 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Harte Sprengladung",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5692,6 +5809,7 @@
       "image": "img/loadout/1911 TACOPS.png",
       "usedBy": [
         "Maverick",
+        "Noor",
         "Thorn"
       ],
       "type": "Handgun",
@@ -5910,15 +6028,15 @@
         "Maestro"
       ],
       "type": "Shotgun",
-      "damage": 69,
-      "damageDetail": "69 (0-19m) | 52 (41+m)",
+      "damage": 45,
+      "damageDetail": "45 (0-15m) | ab 15m: Abfall",
       "rpm": 300,
       "mobility": 50,
-      "magazine": "30+1",
-      "maxAmmo": "31+60 (PVP) | 31+150 (Training Grounds)",
+      "magazine": "20",
+      "maxAmmo": "20+100 (PVP)",
       "ammoType": "12 Gauge Slugs",
       "fireModes": "Automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die Auto Assault-12 (AA-12) ist eine 1972 von Maxwell Atchisson entwickelte Schrotflinte. Die aktuelle Version von 2005 wurde über einen Zeitraum von 18 Jahren seit dem Verkauf des Patents an Military Police Systems, Inc. entwickelt. Das ursprüngliche Design war die Grundlage für mehrere spätere Waffen, darunter die USAS-12."
     },
     {
@@ -5969,7 +6087,8 @@
       "subtype": "Light Machine Gun",
       "image": "img/loadout/ALDA 5.56.png",
       "usedBy": [
-        "Maestro"
+        "Maestro",
+        "Noor"
       ],
       "type": "Light Machine Gun",
       "damage": 35,
@@ -5993,15 +6112,15 @@
         "Tubarão"
       ],
       "type": "Marksman Rifle",
-      "damage": 67,
-      "damageDetail": "Standard | 67 (0-25m) | 50 (40+m) | Suppressed | 67 (0-25m) | 42 (40+m)",
+      "damage": 59,
+      "damageDetail": null,
       "rpm": 450,
       "mobility": 50,
       "magazine": "10+1",
       "maxAmmo": "11+60 (PVP) | 11+80 (Terrorist Hunt)",
       "ammoType": ".50 Beowulf",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Das AR-15.50 ist ein halbautomatisches Heimverteidigungsgewehr."
     },
     {
@@ -6118,6 +6237,7 @@
         "Doc",
         "Grim",
         "Maestro",
+        "Noor",
         "Oryx"
       ],
       "type": "Handgun",
@@ -6296,10 +6416,10 @@
       "rpm": 50,
       "mobility": 50,
       "magazine": "5+1",
-      "maxAmmo": "6+30 (PVP) | 6+35 (Terrorist Hunt)",
+      "maxAmmo": "6+45 (PVP)",
       "ammoType": ".300 Winchester Magnum",
       "fireModes": null,
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Speziell angefertigtes Straight-Pull-Repetiergewehr mit integriertem Multi-Zoom-Zielfernrohr. Gelagert im Kaliber .300 Win Mag."
     },
     {
@@ -6309,18 +6429,19 @@
       "image": "img/loadout/Commando 9.png",
       "usedBy": [
         "Mozzie",
+        "Noor",
         "Sentry"
       ],
       "type": "Assault Rifle",
-      "damage": 36,
-      "damageDetail": "Standard | 36 (0-18m) | 24 (28+m) | Suppressed | 30 (0-18m) | 20 (28+m)",
+      "damage": 38,
+      "damageDetail": null,
       "rpm": 780,
       "mobility": 50,
       "magazine": "25+1",
       "maxAmmo": "26+150 (PVP) | 26+200 (Training Grounds)",
       "ammoType": "9×19mm Parabellum",
       "fireModes": "Automatic | 3-round burst | Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die Colt 9mm SMG ist eine Maschinenpistole auf M16-Basis, die 9-mm-Patronen abfeuert. Im Gegensatz zum M16 wird ein einfacher Rückstoßvorgang verwendet. Die Magazine selbst sind eine Kopie des israelischen Uzi SMG-Magazins, das so modifiziert wurde, dass es in den Colt passt und den Verschluss nach dem letzten Schuss wieder verriegelt."
     },
     {
@@ -6540,7 +6661,8 @@
       "subtype": null,
       "image": "img/loadout/Glaive-12.png",
       "usedBy": [
-        "Denari"
+        "Denari",
+        "Valkyrie"
       ],
       "type": "Shotgun",
       "damage": null,
@@ -6655,6 +6777,7 @@
       "image": "img/loadout/Keratos .357.png",
       "usedBy": [
         "Alibi",
+        "Bandit",
         "Maestro",
         "Wamai"
       ],
@@ -6789,15 +6912,15 @@
         "Thermite"
       ],
       "type": "Shotgun",
-      "damage": null,
-      "damageDetail": "",
+      "damage": 30,
+      "damageDetail": null,
       "rpm": 200,
       "mobility": "Medium",
       "magazine": "6",
       "maxAmmo": "6+360",
       "ammoType": "12-gauge",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die Benelli M4 Super 90 oder besser bekannt als M1014 (die Bezeichnung der M4 durch das United States Marine Corps) ist eine halbautomatische Schrotflinte von Benelli. Die Waffe sollte die Remington 870 als Standard-Schrotflinte des US-Militärs ersetzen."
     },
     {
@@ -7091,16 +7214,16 @@
         "Dokkaebi"
       ],
       "type": "Marksman Rifle",
-      "damage": 60,
-      "damageDetail": "Standard | 60 (0-25m) | 51 (35+m) | Suppressed | 51 (0-25m) | 43 (35+m)",
+      "damage": 56,
+      "damageDetail": null,
       "rpm": 450,
       "mobility": 50,
       "magazine": "20+1",
       "maxAmmo": "21+80 (PVP) | 21+120 (Terrorist Hunt)",
       "ammoType": "7.62×51mm NATO",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
-      "description": "Der Mark I ist eine moderne Variante des ursprünglichen Browning Hi-Power, auch bekannt als P35, mit einigen Verbesserungen und dem fehlenden Tragering. Es gehört zu den bekanntesten Modellen des P35, die in den letzten 50 Jahren entwickelt wurden."
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
+      "description": "Das Mk 14 Enhanced Battle Rifle (EBR) ist ein amerikanisches Gewehr im Kaliber 7,62×51 mm NATO. Es ist eine modernisierte, kürzere Variante des M14 mit Teleskopschaft und Schienensystem und wird als Präzisionsschützengewehr eingesetzt."
     },
     {
       "name": "Mk1 9mm",
@@ -7192,6 +7315,7 @@
       "image": "img/loadout/P-10C.png",
       "usedBy": [
         "Clash",
+        "Jäger",
         "Warden"
       ],
       "type": "Handgun",
@@ -7755,15 +7879,15 @@
         "Warden"
       ],
       "type": "Machine Pistol",
-      "damage": 28,
-      "damageDetail": "28 (0-20m) | 16 (28+m)",
+      "damage": 16,
+      "damageDetail": null,
       "rpm": 1270,
       "mobility": 0,
-      "magazine": "32+1",
-      "maxAmmo": "33+160 (PVP)",
-      "ammoType": "{{w|.380 ACP",
+      "magazine": "22+1",
+      "maxAmmo": "23+88 (PVP)",
+      "ammoType": ".380 ACP",
       "fireModes": "Automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Der MasterPiece Arms MPA935SST ist eine modifizierte Version des MAC-11. Sie verfügt über eine 8-Zoll-Pistole mit festem Lauf und wird standardmäßig im Kaliber 9 mm mit 30-Schuss-Magazinen angeboten. Es verfügt außerdem über einen Gewindelauf mit ½ x28tpi-Gewinde, wodurch es für Schalldämpfer geeignet ist. Es verfügt außerdem über verstellbare Visiere vorne und hinten, einen Seitenspanner, eine Zielfernrohrhalterung, einen kurzen Handschutz und einen abgewinkelten Vordergriff und bietet die gesamte Genauigkeit, den geringen Rückstoß und die Leistung, die man von anderen Waffen der Masterpiece Arms Defender-Serie erwartet."
     },
     {
@@ -7797,15 +7921,15 @@
         "Thunderbird"
       ],
       "type": "Shotgun",
-      "damage": null,
-      "damageDetail": "High",
+      "damage": 26,
+      "damageDetail": null,
       "rpm": 290,
       "mobility": "Medium",
       "magazine": "7",
       "maxAmmo": "6+360",
       "ammoType": "12-gauge",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die SPAS-15 ist ein Nachfolger der SPAS-12-Schrotflinte. Die SPAS-15 ist eine von Luigi Franchi SpA hergestellte Dual-Mode-Schrotflinte (sowohl Pump-Action als auch Halbautomatik). Die Waffe wurde in fast jeder Hinsicht als Verbesserung der SPAS-12 entwickelt, einschließlich eines herausnehmbaren Magazins, eines Tragegriffs und einer Gewichtsreduzierung durch den großzügigen Einsatz von Polymeren, um Designprobleme des Vorgängers zu lösen."
     },
     {
@@ -7818,7 +7942,7 @@
         "Kali"
       ],
       "type": "Machine Pistol",
-      "damage": null,
+      "damage": 35,
       "damageDetail": null,
       "rpm": null,
       "mobility": null,
@@ -7826,7 +7950,7 @@
       "maxAmmo": null,
       "ammoType": null,
       "fireModes": null,
-      "statsSource": null,
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die MP9 (Maschinenpistole 9 mm) ist eine Weiterentwicklung der TMP-Maschinenpistole. Die MP9 ist eine von Brügger & Thomet hergestellte Maschinenpistole mit einem Patronenlager im Kaliber 9×19 mm Parabellum."
     },
     {
@@ -7924,7 +8048,6 @@
         "Castle",
         "Clash",
         "Gridlock",
-        "Lesion",
         "Mozzie",
         "Sentry",
         "Wamai"
@@ -8036,15 +8159,15 @@
         "Sentry"
       ],
       "type": "Shotgun",
-      "damage": 63,
-      "damageDetail": "Standard | 63 (0-17m) | 47 (40+m) | Suppressed | 53 (0-17m) | 37 50+m)",
+      "damage": 50,
+      "damageDetail": "50 (0-15m) | ab 15m: Abfall",
       "rpm": 450,
       "mobility": 50,
       "magazine": "10+1",
       "maxAmmo": "11+50 (PVP) | 11+70 (Training Grounds)",
       "ammoType": "12 Gauge Slug",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Die Akdal MKA 1919 ist eine türkische gasbetriebene halbautomatische Magazin-Schrotflinte, die der M16 ähnelt und deren Aufbau und Steuerung nachahmt. Es wurde 2007 von Akdal Arms hergestellt und wird von den türkischen Landstreitkräften eingesetzt."
     },
     {
@@ -8178,7 +8301,9 @@
       "subtype": null,
       "image": "img/loadout/XK23.png",
       "usedBy": [
-        "Dokkaebi"
+        "Dokkaebi",
+        "Rauora",
+        "Sens"
       ],
       "type": "Assault Rifle",
       "damage": null,
@@ -8191,6 +8316,28 @@
       "fireModes": "Automatic",
       "statsSource": "Rainbow Six Wiki (Fandom)",
       "description": "Experimentelles Bullpup-Gewehr mit 6,8 SPC-Patrone und hervorragender Manövrierfähigkeit. Am besten für den Kampf auf mittlere Distanz geeignet."
+    },
+    {
+      "name": "MBZ-19",
+      "slot": "primary",
+      "subtype": "SUBMACHINE GUN",
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png",
+      "usedBy": [
+        "Jäger",
+        "Thunderbird",
+        "Warden"
+      ],
+      "type": "Submachine Gun",
+      "damage": 33,
+      "damageDetail": null,
+      "rpm": 750,
+      "mobility": null,
+      "magazine": "64",
+      "maxAmmo": "64+128 (PVP)",
+      "ammoType": null,
+      "fireModes": "Automatic",
+      "statsSource": "Ubisoft Designer's Notes (Y11S4)",
+      "description": "Neue Maschinenpistole aus Y11S4 mit markantem Helix-Magazin. Sie hat das größte Magazin aller MPs (64 Schuss), eine moderate Feuerrate und einen gut kontrollierbaren, gleichmäßigen Rückstoß – gemacht für lange Gefechte und mehrere Duelle ohne Nachladen. Nachladen: 3,4 s. Geringe Zerstörung (öffnet keine Stützbalken). Aufsätze: Kimme/Korn oder Visier; Mündungsbremse, Kompensator, Mündungsfeuerdämpfer, Schalldämpfer oder verlängerter Lauf; Laser."
     }
   ],
   "gadgets": [
@@ -8210,6 +8357,7 @@
         "Kapkan",
         "Maestro",
         "Mozzie",
+        "Noor",
         "Oryx",
         "Sentry",
         "Smoke",
@@ -8220,14 +8368,14 @@
       "description": "Die Hauptfunktion von Stacheldraht besteht darin, die Bewegung aller Angreifer und Drohnen, die ihn betreten, zu verlangsamen. Darüber hinaus erzeugen Feinde, wenn sie den Stacheldraht betreten, raschelnde Geräusche, die Verteidiger ausnutzen können."
     },
     {
-      "name": "Anklage wegen Verstoßes",
+      "name": "Sprengladung",
       "slot": "gadget",
       "subtype": null,
       "image": "img/loadout/Breach Charge.png",
       "usedBy": [
-        "Ace",
         "Ash",
         "Blitz",
+        "Dokkaebi",
         "Fuze",
         "Hibana",
         "IQ",
@@ -8258,7 +8406,6 @@
         "Melusi",
         "Mute",
         "Sentry",
-        "Solis",
         "Thunderbird",
         "Vigil"
       ],
@@ -8305,8 +8452,10 @@
         "Echo",
         "Ela",
         "Frost",
+        "Noor",
         "Pulse",
         "Sentry",
+        "Smoke",
         "Tachanka",
         "Thorn",
         "Thunderbird",
@@ -8327,6 +8476,7 @@
         "Glaz",
         "Gridlock",
         "IQ",
+        "Jackal",
         "Lion",
         "Maverick",
         "NØKK",
@@ -8339,7 +8489,7 @@
       "description": "Eine Handgranate ist ein kleiner, leichter, zeitgesteuerter Sprengsatz. Granaten können bei Infanterie und anderen weichen Zielen schweren Schaden anrichten. Bei den meisten verwendeten Handgranaten handelt es sich um Splittergranaten, oft auch als „Splitter“ abgekürzt, die ein Gebiet mit Granatsplittern übersäten und so schweren Schaden an Infanterie und leicht gepanzerten Zielen anrichten. Die M67-Granate ist eine Weiterentwicklung der M33-Granate, die selbst eine Weiterentwicklung der M26-Granatenserie ist, die Ende der 1950er Jahre entwickelt und 1968 für den Einsatz in der US-Armee eingeführt wurde. Aufgrund ihrer Form wird sie auch „Baseball“-Granate genannt."
     },
     {
-      "name": "HARTE VERLETZUNGSKOSTEN",
+      "name": "Harte Sprengladung",
       "slot": "gadget",
       "subtype": null,
       "image": "img/loadout/HARD BREACH CHARGE.png",
@@ -8366,7 +8516,6 @@
       "image": "img/loadout/Impact EMP Grenade.png",
       "usedBy": [
         "CAPITÃO",
-        "Dokkaebi",
         "Gridlock",
         "Grim",
         "Iana",
@@ -8397,6 +8546,7 @@
         "Rook",
         "Sentry",
         "Skopós",
+        "Solis",
         "Valkyrie",
         "Vigil"
       ],
@@ -8414,6 +8564,7 @@
         "Mozzie",
         "Mute",
         "Pulse",
+        "Rook",
         "Sentry",
         "Tubarão",
         "Valkyrie",
@@ -8437,7 +8588,6 @@
         "Lesion",
         "Maestro",
         "Pulse",
-        "Rook",
         "Sentry",
         "Warden"
       ],
@@ -8482,7 +8632,6 @@
         "Iana",
         "Jackal",
         "Kali",
-        "Maverick",
         "Montagne",
         "Ram",
         "Rauora",
@@ -8500,6 +8649,7 @@
       "subtype": null,
       "image": "img/loadout/Stun Grenade.png",
       "usedBy": [
+        "Ace",
         "Amaru",
         "Buck",
         "Finka",
@@ -9068,10 +9218,10 @@
       ]
     },
     {
-      "name": "Stim Pistol",
+      "name": "E-HEAL Monitor",
       "slot": "unique-ability",
       "subtype": null,
-      "image": "img/loadout/Stim Pistol.png",
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1egCO7piZjfJHUOkNVX9dr/85e34cea98a8f40bf1df9ace1f571e94/r6s-operator-ability-doc_2.png",
       "usedBy": [
         "Doc"
       ]
@@ -9173,6 +9323,15 @@
       "image": "img/loadout/Zoto Canister.png",
       "usedBy": [
         "Tubarão"
+      ]
+    },
+    {
+      "name": "Horus Lance Launcher",
+      "slot": "unique-ability",
+      "subtype": null,
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/21hoh2eaTzyLTinbMPi3MY/8a567039b4858d0c88f0227785282eef/r6s-operator-ability-noor.png",
+      "usedBy": [
+        "Noor"
       ]
     }
   ],

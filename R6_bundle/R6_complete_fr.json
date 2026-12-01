@@ -1,21 +1,22 @@
 {
   "meta": {
-    "generated": "2026-07-16",
+    "generated": "2026-12-01",
     "sources": {
-      "operators": "Offizielle Ubisoft-Website (rainbow-six/siege)",
+      "operators": "Offizielle Ubisoft-Website (rainbow-six/siege), Abgleich 01.12.2026",
       "weaponStats": "Rainbow Six Wiki (Fandom) – inoffiziell, patch-abhängig",
       "weaponDescriptions": "R6Calls App",
-      "maps": "R6Calls App"
+      "maps": "R6Calls App",
+      "patches": "Ubisoft Patch Notes & Designer's Notes Y11S3–Y11S4 (Steam-Ankündigungen)"
     },
     "counts": {
-      "operators": 77,
-      "weapons": 118,
+      "operators": 78,
+      "weapons": 119,
       "gadgets": 14,
-      "abilities": 73,
+      "abilities": 74,
       "maps": 29
     },
     "note": "Bilder-Pfade (image/icon) sind relativ zum Ordner ubisoft/. Biografien wurden auf Wunsch weggelassen.",
-    "patchLevel": "Y11S2.2 (14.07.2026)"
+    "patchLevel": "Y11S4 (01.12.2026)"
   },
   "operators": [
     {
@@ -23,9 +24,9 @@
       "slug": "ace",
       "realName": "Håvard Haugland",
       "side": "attacker",
-      "health": 110,
-      "speed": 2,
-      "armor": 2,
+      "health": 125,
+      "speed": 1,
+      "armor": 3,
       "difficulty": 1,
       "faction": "Nighthaven",
       "squad": [
@@ -59,12 +60,6 @@
           "image": "img/loadout/P9.png"
         },
         {
-          "name": "Breach Charge",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Breach Charge.png"
-        },
-        {
           "name": "Claymore",
           "slot": "gadget",
           "subtype": null,
@@ -75,6 +70,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/S.E.L.M.A. AQUA BREACHER.png"
+        },
+        {
+          "name": "Grenade assourdissante",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Stun Grenade.png"
         }
       ],
       "image": "img/operators/ace_render.webp",
@@ -205,7 +206,7 @@
           "image": "img/loadout/Stun Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -339,7 +340,7 @@
           "image": "img/loadout/M45 MEUSOC.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -484,6 +485,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Shock Wire.png"
+        },
+        {
+          "name": "Keratos .357",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/Keratos .357.png"
         }
       ],
       "image": "img/operators/bandit_render.webp",
@@ -590,7 +597,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -800,13 +807,13 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -1084,7 +1091,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -1190,7 +1197,7 @@
       "dateOfBirth": "September 16th (Age 39)",
       "placeOfBirth": "Paris, France",
       "ability": "CAPACITÉS ET STYLE DE JEU UNIQUES",
-      "abilityDescription": "- Pistolet portatif à gâchette\n- Dose de 1 mg d'épinéphrine, dans une solution saline\n- Le pistolet est alimenté par une cartouche de CO2 sous pression",
+      "abilityDescription": "E-HEAL Monitor (refonte Y11S4, remplace le Stim Pistol) : chaque coéquipier se déploie avec un patch de soin que Doc active à distance – un seul à la fois – pour un soin sur la durée ou une réanimation à distance. Tant qu'un patch est actif, un coéquipier à terre n'est pas éliminé instantanément (sauf par un tir à la tête).\n- Auto-soin de 0 à 100 PV : 5 s\n- Auto-réanimation : 4 s, retour à 100 PV\n- Réanimation assistée d'un coéquipier : 2,1 s\n- Si Doc est éliminé, son soutien disparaît",
       "loadout": [
         {
           "name": "MP5",
@@ -1235,16 +1242,16 @@
           "image": "img/loadout/Barbed Wire.png"
         },
         {
-          "name": "Stim Pistol",
-          "slot": "unique-ability",
-          "subtype": null,
-          "image": "img/loadout/Stim Pistol.png"
-        },
-        {
           "name": "Bailiff 410",
           "slot": "secondary",
           "subtype": "HANDGUN",
           "image": "img/loadout/Bailiff 410.png"
+        },
+        {
+          "name": "E-HEAL Monitor",
+          "slot": "unique-ability",
+          "subtype": null,
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1egCO7piZjfJHUOkNVX9dr/85e34cea98a8f40bf1df9ace1f571e94/r6s-operator-ability-doc_2.png"
         }
       ],
       "image": "img/operators/doc_render.webp",
@@ -1323,10 +1330,10 @@
           "image": "img/loadout/C75 Auto.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
-          "image": "img/loadout/Impact EMP Grenade.png"
+          "image": "img/loadout/Breach Charge.png"
         }
       ],
       "image": "img/operators/dokkaebi_render.webp",
@@ -1812,13 +1819,13 @@
           "image": "img/loadout/GSh-18.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -2053,7 +2060,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -2117,13 +2124,13 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -2193,7 +2200,7 @@
           "image": "img/loadout/P229.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2269,7 +2276,7 @@
           "image": "img/loadout/Mk1 9mm.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -2339,7 +2346,7 @@
           "image": "img/loadout/P12.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2437,6 +2444,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Eyenox Model III.png"
+        },
+        {
+          "name": "Grenade à fragmentation",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Frag Grenade.png"
         }
       ],
       "image": "img/operators/jackal_render.webp",
@@ -2501,6 +2514,18 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/ACTIVE DEFENSE.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
+        },
+        {
+          "name": "P-10C",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/P-10C.png"
         }
       ],
       "image": "img/operators/jager_render.webp",
@@ -2631,7 +2656,7 @@
           "image": "img/loadout/P226 Mk 25.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -2788,12 +2813,6 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/GU.png"
-        },
-        {
-          "name": "Super Shorty",
-          "slot": "secondary",
-          "subtype": "SHOTGUN",
-          "image": "img/loadout/Super Shorty.png"
         }
       ],
       "image": "img/operators/lesion_render.webp",
@@ -3018,12 +3037,6 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "Smoke Grenade",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Smoke Grenade.png"
-        },
-        {
           "name": "Stun Grenade",
           "slot": "gadget",
           "subtype": null,
@@ -3228,7 +3241,7 @@
           "image": "img/loadout/LFP586.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -3246,7 +3259,7 @@
           "image": "img/loadout/LE ROC SHIELD.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -3338,9 +3351,9 @@
       "slug": "mute",
       "realName": "Mark R. Chandar",
       "side": "defender",
-      "health": 125,
-      "speed": 1,
-      "armor": 3,
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
       "difficulty": 1,
       "faction": "SAS",
       "squad": [
@@ -3457,7 +3470,7 @@
           "image": "img/loadout/D-50.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -3475,7 +3488,7 @@
           "image": "img/loadout/HEL Presence Reduction.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -3533,7 +3546,7 @@
           "image": "img/loadout/.44 MAG SEMI-AUTO.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -3555,6 +3568,74 @@
       "icon": "img/operators/nomad_icon.png",
       "quote": "\"Deep down in my veins, I knew I had to travel. Now that I have, I'm certain I haven't travelled enough.\"",
       "organization": "GSAC"
+    },
+    {
+      "name": "Noor",
+      "slug": "noor",
+      "realName": "Ahmed Murad",
+      "side": "defender",
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
+      "difficulty": 2,
+      "faction": null,
+      "squad": [],
+      "roles": [
+        "anti-entrée",
+        "contrôle des foules"
+      ],
+      "dateOfBirth": "April 3rd (Age 28)",
+      "placeOfBirth": "Beni Suef, Egypt",
+      "ability": "CAPACITÉS ET STYLE DE JEU UNIQUES",
+      "abilityDescription": "Horus Lance Launcher : tire jusqu'à 5 lances qui percent les boucliers et les surfaces destructibles – y compris sols, plafonds et depuis les pièces adjacentes – puis s'embrasent des deux côtés. Conçu pour contrer les opérateurs à bouclier et empêcher les plants ; fonctionne aussi contre les gadgets comme les panneaux blindés de Castle et les barrières Kiba d'Azami.\n- Depuis Y11S3.2 : 1,5 s de perçage, 80 dégâts à l'impact, brise-garde total sur les boucliers, 0,4 s pour dégainer",
+      "loadout": [
+        {
+          "name": "Commando 9",
+          "slot": "primary",
+          "subtype": "ASSAULT RIFLE",
+          "image": "img/loadout/Commando 9.png"
+        },
+        {
+          "name": "ALDA 5.56",
+          "slot": "primary",
+          "subtype": "Light Machine Gun",
+          "image": "img/loadout/ALDA 5.56.png"
+        },
+        {
+          "name": "1911 TACOPS",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/1911 TACOPS.png"
+        },
+        {
+          "name": "Bailiff 410",
+          "slot": "secondary",
+          "subtype": "HANDGUN",
+          "image": "img/loadout/Bailiff 410.png"
+        },
+        {
+          "name": "Bouclier déployable",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Deployable Shield.png"
+        },
+        {
+          "name": "Fil de fer barbelé",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Barbed Wire.png"
+        },
+        {
+          "name": "Horus Lance Launcher",
+          "slot": "unique-ability",
+          "subtype": null,
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/21hoh2eaTzyLTinbMPi3MY/8a567039b4858d0c88f0227785282eef/r6s-operator-ability-noor.png"
+        }
+      ],
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1STehR7C0Oqrcg3Vq4kCHK/4b3f6af650dad93057129de3866a73ac/r6s-operator-noor.png",
+      "icon": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6DHgKOCoB9bcrQJiOjvQad/8b60ed79e3ce1dd3a352a0d1018cc604/r6s-operators-badge-noor.png",
+      "quote": null,
+      "organization": null
     },
     {
       "name": "Oryx",
@@ -3684,7 +3765,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -3900,7 +3981,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -3910,6 +3991,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/D.O.M. Panel Launcher.png"
+        },
+        {
+          "name": "XK23",
+          "slot": "primary",
+          "subtype": null,
+          "image": "img/loadout/XK23.png"
         }
       ],
       "image": "img/operators/rauora_render.webp",
@@ -3987,16 +4074,16 @@
           "image": "img/loadout/Impact Grenade.png"
         },
         {
-          "name": "Observation Blocker",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Observation Blocker.png"
-        },
-        {
           "name": "Armor Pack",
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Armor Pack.png"
+        },
+        {
+          "name": "Cellule Nitro",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Nitro Cell.png"
         }
       ],
       "image": "img/operators/rook_render.webp",
@@ -4057,7 +4144,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -4067,6 +4154,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/R.O.U. Projector System.png"
+        },
+        {
+          "name": "XK23",
+          "slot": "primary",
+          "subtype": null,
+          "image": "img/loadout/XK23.png"
         }
       ],
       "image": "img/operators/sens_render.webp",
@@ -4290,7 +4383,7 @@
           "image": "img/loadout/Stun Grenade.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -4371,6 +4464,12 @@
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/PROXIMITY ALARM.png"
+        },
+        {
+          "name": "Bouclier déployable",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Deployable Shield.png"
         }
       ],
       "image": "img/operators/smoke_render.webp",
@@ -4429,7 +4528,7 @@
           "image": "img/loadout/Stun Grenade.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -4441,7 +4540,7 @@
           "image": "img/loadout/Smoke Grenade.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4499,12 +4598,6 @@
           "image": "img/loadout/SMG-11.png"
         },
         {
-          "name": "Bulletproof camera",
-          "slot": "gadget",
-          "subtype": null,
-          "image": "img/loadout/Bulletproof camera.png"
-        },
-        {
           "name": "PROXIMITY ALARM",
           "slot": "gadget",
           "subtype": null,
@@ -4515,6 +4608,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Spec-IO Electro-Sensor.png"
+        },
+        {
+          "name": "Grenade à impact",
+          "slot": "gadget",
+          "subtype": null,
+          "image": "img/loadout/Impact Grenade.png"
         }
       ],
       "image": "img/operators/solis_render.webp",
@@ -4573,7 +4672,7 @@
           "image": "img/loadout/ITA12S.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4591,7 +4690,7 @@
           "image": "img/loadout/Frag Grenade.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -4609,7 +4708,7 @@
           "image": "img/loadout/Stun Grenade.png"
         },
         {
-          "name": "Impact EMP Grenade",
+          "name": "Grenade IEM à impact",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Impact EMP Grenade.png"
@@ -4710,7 +4809,7 @@
       "health": 125,
       "speed": 1,
       "armor": 3,
-      "difficulty": 1,
+      "difficulty": 2,
       "faction": "SAS",
       "squad": [
         "viperstrike"
@@ -4755,7 +4854,7 @@
           "image": "img/loadout/P226 Mk 25.png"
         },
         {
-          "name": "Breach Charge",
+          "name": "Charge de brèche",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/Breach Charge.png"
@@ -4944,7 +5043,7 @@
       "dateOfBirth": "April 1st (Age 36)",
       "placeOfBirth": "Nakoda Territories",
       "ability": "CAPACITÉS ET STYLE DE JEU UNIQUES",
-      "abilityDescription": "Lorsqu'elle est déployée au sol, la station Kóna sert de point de sécurité pour les opérateurs blessés et abattus. Tout ce qu'ils ont à faire est de s'approcher de l'appareil, et la station Kóna augmente automatiquement les HP de l'opérateur ou propose une réanimation.",
+      "abilityDescription": "Lorsqu'elle est déployée au sol, la station Kóna sert de point de sécurité pour les opérateurs blessés et abattus. Tout ce qu'ils ont à faire est de s'approcher de l'appareil, et la station Kóna augmente automatiquement les HP de l'opérateur ou propose une réanimation.\n\nY11S4 : jusqu'à 4 charges (au lieu de 3) et 10 s entre deux tirs (au lieu de 15 s). Un tir Kóna dissipe désormais les effets d'étourdissement et de commotion et en protège pendant 1,5 s.",
       "loadout": [
         {
           "name": "SPAS-15",
@@ -4999,6 +5098,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/KÓNA STATION.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
         }
       ],
       "image": "img/operators/thunderbird_render.webp",
@@ -5203,6 +5308,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Black Eye.png"
+        },
+        {
+          "name": "Glaive-12",
+          "slot": "secondary",
+          "subtype": null,
+          "image": "img/loadout/Glaive-12.png"
         }
       ],
       "image": "img/operators/valkyrie_render.webp",
@@ -5431,6 +5542,12 @@
           "slot": "unique-ability",
           "subtype": null,
           "image": "img/loadout/Glance Smart Glasses.png"
+        },
+        {
+          "name": "MBZ-19",
+          "slot": "primary",
+          "subtype": "SUBMACHINE GUN",
+          "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png"
         }
       ],
       "image": "img/operators/warden_render.webp",
@@ -5485,7 +5602,7 @@
           "image": "img/loadout/Reaper MK2.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5555,7 +5672,7 @@
           "image": "img/loadout/Gonne-6.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5583,9 +5700,9 @@
       "slug": "zofia",
       "realName": "Zofia Bosak",
       "side": "attacker",
-      "health": 125,
-      "speed": 1,
-      "armor": 3,
+      "health": 110,
+      "speed": 2,
+      "armor": 2,
       "difficulty": 1,
       "faction": "G.R.O.M",
       "squad": [
@@ -5625,7 +5742,7 @@
           "image": "img/loadout/Claymore.png"
         },
         {
-          "name": "HARD BREACH CHARGE",
+          "name": "Charge de brèche renforcée",
           "slot": "gadget",
           "subtype": null,
           "image": "img/loadout/HARD BREACH CHARGE.png"
@@ -5692,6 +5809,7 @@
       "image": "img/loadout/1911 TACOPS.png",
       "usedBy": [
         "Maverick",
+        "Noor",
         "Thorn"
       ],
       "type": "Handgun",
@@ -5910,15 +6028,15 @@
         "Maestro"
       ],
       "type": "Shotgun",
-      "damage": 69,
-      "damageDetail": "69 (0-19m) | 52 (41+m)",
+      "damage": 45,
+      "damageDetail": "45 (0-15m) | 15m+ : dégressif",
       "rpm": 300,
       "mobility": 50,
-      "magazine": "30+1",
-      "maxAmmo": "31+60 (PVP) | 31+150 (Training Grounds)",
+      "magazine": "20",
+      "maxAmmo": "20+100 (PVP)",
       "ammoType": "12 Gauge Slugs",
       "fireModes": "Automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "L'Auto Assault-12 (AA-12) est un fusil de chasse développé en 1972 par Maxwell Atchisson. La version actuelle de 2005 a été développée sur 18 ans depuis la vente du brevet à Military Police Systems, Inc. La conception originale a été la base de plusieurs armes ultérieures, dont l'USAS-12."
     },
     {
@@ -5969,7 +6087,8 @@
       "subtype": "Light Machine Gun",
       "image": "img/loadout/ALDA 5.56.png",
       "usedBy": [
-        "Maestro"
+        "Maestro",
+        "Noor"
       ],
       "type": "Light Machine Gun",
       "damage": 35,
@@ -5993,15 +6112,15 @@
         "Tubarão"
       ],
       "type": "Marksman Rifle",
-      "damage": 67,
-      "damageDetail": "Standard | 67 (0-25m) | 50 (40+m) | Suppressed | 67 (0-25m) | 42 (40+m)",
+      "damage": 59,
+      "damageDetail": null,
       "rpm": 450,
       "mobility": 50,
       "magazine": "10+1",
       "maxAmmo": "11+60 (PVP) | 11+80 (Terrorist Hunt)",
       "ammoType": ".50 Beowulf",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "L'AR-15.50 est un fusil de défense semi-automatique."
     },
     {
@@ -6118,6 +6237,7 @@
         "Doc",
         "Grim",
         "Maestro",
+        "Noor",
         "Oryx"
       ],
       "type": "Handgun",
@@ -6296,10 +6416,10 @@
       "rpm": 50,
       "mobility": 50,
       "magazine": "5+1",
-      "maxAmmo": "6+30 (PVP) | 6+35 (Terrorist Hunt)",
+      "maxAmmo": "6+45 (PVP)",
       "ammoType": ".300 Winchester Magnum",
       "fireModes": null,
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Carabine sur mesure à verrou à traction droite, avec lunette multi-zoom intégrée. Chambré en .300 Win Mag."
     },
     {
@@ -6309,18 +6429,19 @@
       "image": "img/loadout/Commando 9.png",
       "usedBy": [
         "Mozzie",
+        "Noor",
         "Sentry"
       ],
       "type": "Assault Rifle",
-      "damage": 36,
-      "damageDetail": "Standard | 36 (0-18m) | 24 (28+m) | Suppressed | 30 (0-18m) | 20 (28+m)",
+      "damage": 38,
+      "damageDetail": null,
       "rpm": 780,
       "mobility": 50,
       "magazine": "25+1",
       "maxAmmo": "26+150 (PVP) | 26+200 (Training Grounds)",
       "ammoType": "9×19mm Parabellum",
       "fireModes": "Automatic | 3-round burst | Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Le Colt 9 mm SMG est une mitraillette basée sur le M16 tirant des obus de 9 mm. Contrairement au M16, il utilise une simple opération de retour de flamme. Les chargeurs eux-mêmes sont une copie du chargeur israélien Uzi SMG, modifié pour s'adapter au Colt et verrouiller le verrou après le dernier tir."
     },
     {
@@ -6540,7 +6661,8 @@
       "subtype": null,
       "image": "img/loadout/Glaive-12.png",
       "usedBy": [
-        "Denari"
+        "Denari",
+        "Valkyrie"
       ],
       "type": "Shotgun",
       "damage": null,
@@ -6655,6 +6777,7 @@
       "image": "img/loadout/Keratos .357.png",
       "usedBy": [
         "Alibi",
+        "Bandit",
         "Maestro",
         "Wamai"
       ],
@@ -6789,15 +6912,15 @@
         "Thermite"
       ],
       "type": "Shotgun",
-      "damage": null,
-      "damageDetail": "",
+      "damage": 30,
+      "damageDetail": null,
       "rpm": 200,
       "mobility": "Medium",
       "magazine": "6",
       "maxAmmo": "6+360",
       "ammoType": "12-gauge",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Le Benelli M4 Super 90, ou plus communément connu sous le nom de M1014, (désignation du M4 par le Corps des Marines des États-Unis) est un fusil de chasse semi-automatique fabriqué par Benelli. L'arme a été conçue pour remplacer le Remington 870 en tant que fusil de chasse standard de l'armée américaine."
     },
     {
@@ -7091,16 +7214,16 @@
         "Dokkaebi"
       ],
       "type": "Marksman Rifle",
-      "damage": 60,
-      "damageDetail": "Standard | 60 (0-25m) | 51 (35+m) | Suppressed | 51 (0-25m) | 43 (35+m)",
+      "damage": 56,
+      "damageDetail": null,
       "rpm": 450,
       "mobility": 50,
       "magazine": "20+1",
       "maxAmmo": "21+80 (PVP) | 21+120 (Terrorist Hunt)",
       "ammoType": "7.62×51mm NATO",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
-      "description": "Le Mark I est une variante moderne du Browning Hi-Power original, également connu sous le nom de P35, présentant quelques améliorations et dépourvu d'anneau de lanière. Il fait partie des modèles les plus connus du P35 développés au cours des 50 dernières années."
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
+      "description": "Le Mk 14 Enhanced Battle Rifle (EBR) est un fusil américain en calibre 7,62×51 mm OTAN. C'est une variante modernisée et raccourcie du M14, dotée d'une crosse télescopique et de rails, utilisée comme fusil de tireur d'élite."
     },
     {
       "name": "Mk1 9mm",
@@ -7192,6 +7315,7 @@
       "image": "img/loadout/P-10C.png",
       "usedBy": [
         "Clash",
+        "Jäger",
         "Warden"
       ],
       "type": "Handgun",
@@ -7755,15 +7879,15 @@
         "Warden"
       ],
       "type": "Machine Pistol",
-      "damage": 28,
-      "damageDetail": "28 (0-20m) | 16 (28+m)",
+      "damage": 16,
+      "damageDetail": null,
       "rpm": 1270,
       "mobility": 0,
-      "magazine": "32+1",
-      "maxAmmo": "33+160 (PVP)",
-      "ammoType": "{{w|.380 ACP",
+      "magazine": "22+1",
+      "maxAmmo": "23+88 (PVP)",
+      "ammoType": ".380 ACP",
       "fireModes": "Automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Le MasterPièce Arms MPA935SST est une version modifiée du MAC-11. Il est doté d'un pistolet à canon fixe de 8 pouces et est proposé en 9 mm avec des chargeurs standard de 30 cartouches. Il comporte également un corps fileté avec des filetages ½ x28tpi, ce qui le rend prêt pour le suppresseur. Il comprend également des hausses avant et arrière réglables, un cocker latéral, un support de lunette, un garde-main court et une poignée avant inclinée et offre toute la précision, le faible recul et les performances attendues des autres armes de la série Masterpiece Arms Defender."
     },
     {
@@ -7797,15 +7921,15 @@
         "Thunderbird"
       ],
       "type": "Shotgun",
-      "damage": null,
-      "damageDetail": "High",
+      "damage": 26,
+      "damageDetail": null,
       "rpm": 290,
       "mobility": "Medium",
       "magazine": "7",
       "maxAmmo": "6+360",
       "ammoType": "12-gauge",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Le SPAS-15 est le successeur du fusil de chasse SPAS-12. Le SPAS-15 est un fusil de chasse bimode (à pompe et semi-automatique) fabriqué par Luigi Franchi SpA. Le pistolet a été conçu comme une amélioration du SPAS-12 à presque tous les égards, y compris un chargeur amovible, une poignée de transport et une réduction de poids grâce à l'utilisation généreuse de polymères pour résoudre les problèmes de conception de son prédécesseur."
     },
     {
@@ -7818,7 +7942,7 @@
         "Kali"
       ],
       "type": "Machine Pistol",
-      "damage": null,
+      "damage": 35,
       "damageDetail": null,
       "rpm": null,
       "mobility": null,
@@ -7826,7 +7950,7 @@
       "maxAmmo": null,
       "ammoType": null,
       "fireModes": null,
-      "statsSource": null,
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "Le MP9 (Machine Pistol 9mm) est un dérivé du pistolet-mitrailleur TMP. Le MP9 est un pistolet-mitrailleur fabriqué par Brügger & Thomet qui chambre la cartouche Parabellum 9 × 19 mm."
     },
     {
@@ -7924,7 +8048,6 @@
         "Castle",
         "Clash",
         "Gridlock",
-        "Lesion",
         "Mozzie",
         "Sentry",
         "Wamai"
@@ -8036,15 +8159,15 @@
         "Sentry"
       ],
       "type": "Shotgun",
-      "damage": 63,
-      "damageDetail": "Standard | 63 (0-17m) | 47 (40+m) | Suppressed | 53 (0-17m) | 37 50+m)",
+      "damage": 50,
+      "damageDetail": "50 (0-15m) | 15m+ : dégressif",
       "rpm": 450,
       "mobility": 50,
       "magazine": "10+1",
       "maxAmmo": "11+50 (PVP) | 11+70 (Training Grounds)",
       "ammoType": "12 Gauge Slug",
       "fireModes": "Semi-automatic",
-      "statsSource": "Rainbow Six Wiki (Fandom)",
+      "statsSource": "Ubisoft Patch Notes / Designer's Notes (Y11S3–Y11S4)",
       "description": "L'Akdal MKA 1919 est un fusil de chasse semi-automatique turc alimenté par chargeur ressemblant au M16 qui imite sa disposition et ses commandes. Fabriqué par Akdal Arms en 2007, il est utilisé par les forces terrestres turques."
     },
     {
@@ -8178,7 +8301,9 @@
       "subtype": null,
       "image": "img/loadout/XK23.png",
       "usedBy": [
-        "Dokkaebi"
+        "Dokkaebi",
+        "Rauora",
+        "Sens"
       ],
       "type": "Assault Rifle",
       "damage": null,
@@ -8191,6 +8316,28 @@
       "fireModes": "Automatic",
       "statsSource": "Rainbow Six Wiki (Fandom)",
       "description": "Fusil expérimental bullpup chambré en 6.8 SPC avec une maniabilité supérieure. Idéal pour les combats à moyenne portée."
+    },
+    {
+      "name": "MBZ-19",
+      "slot": "primary",
+      "subtype": "SUBMACHINE GUN",
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1RmmRx9QtIM0C8flCfRgfE/529a097cc626123580dd767d7e510c29/MBZ-19_V2.png",
+      "usedBy": [
+        "Jäger",
+        "Thunderbird",
+        "Warden"
+      ],
+      "type": "Submachine Gun",
+      "damage": 33,
+      "damageDetail": null,
+      "rpm": 750,
+      "mobility": null,
+      "magazine": "64",
+      "maxAmmo": "64+128 (PVP)",
+      "ammoType": null,
+      "fireModes": "Automatic",
+      "statsSource": "Ubisoft Designer's Notes (Y11S4)",
+      "description": "Nouveau pistolet-mitrailleur arrivé en Y11S4, reconnaissable à son chargeur hélicoïdal. Il possède le plus grand chargeur de tous les PM (64 balles), une cadence modérée et un recul régulier et facile à maîtriser – idéal pour les combats prolongés et plusieurs affrontements sans recharger. Rechargement : 3,4 s. Faible destruction (n'ouvre pas les montants). Accessoires : mire métallique ou viseur ; frein de bouche, compensateur, cache-flamme, silencieux ou canon long ; laser."
     }
   ],
   "gadgets": [
@@ -8210,6 +8357,7 @@
         "Kapkan",
         "Maestro",
         "Mozzie",
+        "Noor",
         "Oryx",
         "Sentry",
         "Smoke",
@@ -8220,14 +8368,14 @@
       "description": "La principale caractéristique de Barbed Wire est de ralentir le mouvement de tous les attaquants et drones qui y pénètrent. De plus, lorsque les ennemis entrent dans les barbelés, ils créent des bruissements dont les défenseurs peuvent profiter."
     },
     {
-      "name": "Frais de violation",
+      "name": "Charge de brèche",
       "slot": "gadget",
       "subtype": null,
       "image": "img/loadout/Breach Charge.png",
       "usedBy": [
-        "Ace",
         "Ash",
         "Blitz",
+        "Dokkaebi",
         "Fuze",
         "Hibana",
         "IQ",
@@ -8258,7 +8406,6 @@
         "Melusi",
         "Mute",
         "Sentry",
-        "Solis",
         "Thunderbird",
         "Vigil"
       ],
@@ -8305,8 +8452,10 @@
         "Echo",
         "Ela",
         "Frost",
+        "Noor",
         "Pulse",
         "Sentry",
+        "Smoke",
         "Tachanka",
         "Thorn",
         "Thunderbird",
@@ -8327,6 +8476,7 @@
         "Glaz",
         "Gridlock",
         "IQ",
+        "Jackal",
         "Lion",
         "Maverick",
         "NØKK",
@@ -8339,7 +8489,7 @@
       "description": "Une grenade à main est un petit engin explosif léger et chronométré. Les grenades peuvent infliger de graves dégâts à l'infanterie et à d'autres cibles faciles. La plupart des grenades à main utilisées sont des grenades à fragmentation, souvent abrégées en « frags », qui jonchent une zone d'éclats d'obus, infligeant de graves dégâts à l'infanterie et aux cibles légèrement blindées. La grenade M67 est une évolution de la grenade M33, elle-même une amélioration de la série de grenades M26, conçue à la fin des années 1950 et adoptée en 1968 pour être utilisée par l'armée américaine. Elle est également connue sous le nom de grenade « baseball » en raison de sa forme."
     },
     {
-      "name": "CHARGE DE VIOLATION DURE",
+      "name": "Charge de brèche renforcée",
       "slot": "gadget",
       "subtype": null,
       "image": "img/loadout/HARD BREACH CHARGE.png",
@@ -8360,13 +8510,12 @@
       "description": "Une accusation de violation grave est un engin explosif utilisé par l'armée, la police ou les services d'urgence pour forcer l'ouverture de portes fermées et/ou verrouillées. Un large éventail de méthodes de brèche peut être utilisé dans n'importe quelle situation donnée, mais la brèche explosive peut être la méthode la plus rapide, bien qu'elle soit aussi la plus dangereuse, à la fois pour les auteurs de brèches et pour les occupants de la pièce. Selon la situation, une brèche explosive est potentiellement plus lente qu'une brèche balistique en raison de la grande distance requise lors de l'utilisation d'explosifs, s'il n'y a pas de couverture disponible. La brèche peut être réalisée avec une charge de brèche spécialement formée placée en contact avec la porte, ou avec divers dispositifs de brèche à distance."
     },
     {
-      "name": "Grenade à impact EMP",
+      "name": "Grenade IEM à impact",
       "slot": "gadget",
       "subtype": null,
       "image": "img/loadout/Impact EMP Grenade.png",
       "usedBy": [
         "CAPITÃO",
-        "Dokkaebi",
         "Gridlock",
         "Grim",
         "Iana",
@@ -8397,6 +8546,7 @@
         "Rook",
         "Sentry",
         "Skopós",
+        "Solis",
         "Valkyrie",
         "Vigil"
       ],
@@ -8414,6 +8564,7 @@
         "Mozzie",
         "Mute",
         "Pulse",
+        "Rook",
         "Sentry",
         "Tubarão",
         "Valkyrie",
@@ -8437,7 +8588,6 @@
         "Lesion",
         "Maestro",
         "Pulse",
-        "Rook",
         "Sentry",
         "Warden"
       ],
@@ -8482,7 +8632,6 @@
         "Iana",
         "Jackal",
         "Kali",
-        "Maverick",
         "Montagne",
         "Ram",
         "Rauora",
@@ -8500,6 +8649,7 @@
       "subtype": null,
       "image": "img/loadout/Stun Grenade.png",
       "usedBy": [
+        "Ace",
         "Amaru",
         "Buck",
         "Finka",
@@ -9068,10 +9218,10 @@
       ]
     },
     {
-      "name": "Stim Pistol",
+      "name": "E-HEAL Monitor",
       "slot": "unique-ability",
       "subtype": null,
-      "image": "img/loadout/Stim Pistol.png",
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1egCO7piZjfJHUOkNVX9dr/85e34cea98a8f40bf1df9ace1f571e94/r6s-operator-ability-doc_2.png",
       "usedBy": [
         "Doc"
       ]
@@ -9173,6 +9323,15 @@
       "image": "img/loadout/Zoto Canister.png",
       "usedBy": [
         "Tubarão"
+      ]
+    },
+    {
+      "name": "Horus Lance Launcher",
+      "slot": "unique-ability",
+      "subtype": null,
+      "image": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/21hoh2eaTzyLTinbMPi3MY/8a567039b4858d0c88f0227785282eef/r6s-operator-ability-noor.png",
+      "usedBy": [
+        "Noor"
       ]
     }
   ],
