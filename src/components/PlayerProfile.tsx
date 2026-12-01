@@ -41,7 +41,9 @@ function UpdatingBanner() {
 
 const WARNING_TEXT: Record<DataWarning, string> = {
   history:
-    'RP-Verlauf und letzte Matches sind gerade nicht verfügbar – R6Data/Arenyze hat sein Abruf-Kontingent bei Ubisoft ausgeschöpft. Später über „Neu laden" erneut versuchen.',
+    'RP-Verlauf und letzte Matches liefert R6Data/Arenyze im Moment nicht (z. B. weil deren Abruf-Kontingent bei Ubisoft erschöpft ist). Später über „Neu laden" erneut versuchen.',
+  'history-pending':
+    'RP-Verlauf und letzte Matches werden bei R6Data/Arenyze gerade aktualisiert – die Seite fragt in etwa 30 Sekunden einmal automatisch nach.',
   'operators-limit':
     'Operator-Statistiken sind gerade nicht verfügbar: Das stündliche Abruf-Limit der R6Data-API ist erreicht. In etwa einer Stunde erneut laden.',
   operators: 'Operator-Statistiken konnten diesmal nicht geladen werden. Später erneut laden.',
@@ -473,8 +475,9 @@ export default function PlayerProfile({
   })();
   // Texte für leere Bereiche: unterscheiden zwischen "gibt es nicht" und
   // "R6Data konnte es diesmal nicht liefern".
-  const historyMissing = data.dataWarnings?.includes('history') ?? false;
-  const opsWarning = data.dataWarnings?.find((w) => w !== 'history');
+  const historyMissing =
+    data.dataWarnings?.some((w) => w === 'history' || w === 'history-pending') ?? false;
+  const opsWarning = data.dataWarnings?.find((w) => w.startsWith('operators'));
   const noMatchesText = historyMissing
     ? 'Matches gerade nicht verfügbar – R6Data liefert den RP-Verlauf im Moment nicht.'
     : 'Keine Partien in dieser Saison gefunden.';

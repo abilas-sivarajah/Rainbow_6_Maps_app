@@ -145,7 +145,7 @@ export interface RecentMatch {
   details?: MatchDetails;
 }
 
-export type DataWarning = 'history' | 'operators-limit' | 'operators';
+export type DataWarning = 'history' | 'history-pending' | 'operators-limit' | 'operators';
 
 export interface PlayerData {
   id: string;
@@ -177,6 +177,8 @@ export interface PlayerData {
   /**
    * Teile, die R6Data diesmal nicht liefern konnte:
    * - history: RP-Verlauf/Matches fehlen (z. B. "Upstream budget exceeded")
+   * - history-pending: fehlen, weil R6Data gerade aktualisiert
+   *   ("Stats refresh is already running or deferred") → einmal nachfragen
    * - operators-limit: Operator-Abruf am Stundenlimit (HTTP 429)
    * - operators: Operator-Abruf aus anderem Grund fehlgeschlagen
    */

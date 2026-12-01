@@ -755,9 +755,14 @@ export async function getPlayerDataViaR6Data(
   if (profile.meta?.partial) {
     console.warn('[r6-tracker] R6Data profile is partial:', JSON.stringify(profile.meta.errors ?? {}));
   }
-  // RP-Verlauf fehlt (z. B. "Upstream budget exceeded" bei Arenyze) → ohne ihn
-  // gibt es weder Graph noch "letzte Matches"; das soll die UI klar sagen.
-  if (!profile.history || profile.meta?.errors?.history) warnings.push('history');
+  // RP-Verlauf fehlt → ohne ihn gibt es weder Graph noch "letzte Matches";
+  // das soll die UI klar sagen. Zwei Fälle laut Arenyze:
+  //  - "Stats refresh is already running or deferred" → kommt gleich, einmal nachfragen
+  //  - sonst (z. B. "Upstream budget exceeded") → Nachfragen bringt nichts
+  if (!profile.history || profile.meta?.errors?.history) {
+    const reason = String(profile.meta?.errors?.history ?? '');
+    warnings.push(/refresh|running|deferred/i.test(reason) ? 'history-pending' : 'history');
+  }
 
   const profiles = parseFullProfiles(profile.stats ?? {});
   const ranked = withRealRankIcons(profiles.ranked);

@@ -553,7 +553,30 @@ export function StatsPageClient() {
       // gerade nicht, z. B. "Upstream budget exceeded") lässt sich "neuere
       // Daten" nicht erkennen — dann kostet die Kette nur Kontingent (bis zu
       // 8 zusätzliche API-Aufrufe pro Suche) und bringt nichts.
-      if (!baseline || (body as PlayerData).dataWarnings?.includes('history')) {
+      const warnings = (body as PlayerData).dataWarnings ?? [];
+      // Sonderfall: R6Data aktualisiert gerade ("refresh running/deferred") —
+      // dann EINMAL nach ~30 s nachfragen (2 API-Aufrufe), statt der Kette.
+      if (warnings.includes('history-pending')) {
+        setAutoUpdating(true);
+        refreshTimer.current = setTimeout(async () => {
+          if (searchGen.current !== gen) return;
+          try {
+            const res2 = await fetch(url, { cache: 'no-store' });
+            if (res2.ok) {
+              const fresh: PlayerData = await res2.json();
+              if (searchGen.current !== gen) return;
+              // Nur übernehmen, wenn der Verlauf jetzt da ist; sonst bleibt
+              // der Stand inkl. Hinweis einfach stehen.
+              if (newestOf(fresh)) setData(fresh);
+            }
+          } catch {
+            // still: der bisherige Datenstand bleibt einfach stehen
+          }
+          if (searchGen.current === gen) setAutoUpdating(false);
+        }, 30000);
+        return;
+      }
+      if (!baseline || warnings.includes('history')) {
         setAutoUpdating(false);
         return;
       }

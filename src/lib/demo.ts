@@ -227,6 +227,12 @@ export function getDemoPlayer(
 
   // Demo-Name mit "limit" simuliert einen Teilausfall von R6Data (RP-Verlauf
   // fehlt, Operator-Abruf am Stundenlimit) — zum Testen der Hinweise.
+  // "pending" simuliert eine laufende Aktualisierung bei R6Data.
+  if (/pending/i.test(username)) {
+    player.rankHistory = [];
+    player.recentMatches = [];
+    player.dataWarnings = ['history-pending'];
+  }
   if (/limit/i.test(username)) {
     player.rankHistory = [];
     player.recentMatches = [];
