@@ -136,6 +136,9 @@ function compact(n: number): string {
   return n.toLocaleString('de-DE');
 }
 
+/** Serverstatus kommt live als "No Issues" (früher "Online") — beides = läuft. */
+const isUp = (status: string) => /online|no issues|operational/i.test(status);
+
 /** Leaderboard-IDs sind teils Profil-UUIDs statt Namen — die sind nicht suchbar. */
 const looksLikeUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
@@ -189,8 +192,7 @@ function GameStatusBar() {
   if (!status) return null;
 
   const allOnline =
-    status.services.length > 0 &&
-    status.services.every((s) => /online/i.test(s.status));
+    status.services.length > 0 && status.services.every((s) => isUp(s.status));
   const p = status.platforms;
   const pTotal = p ? p.pc + p.playstation + p.xbox : 0;
   const split = p && pTotal > 0
@@ -229,7 +231,7 @@ function GameStatusBar() {
             {allOnline
               ? 'alle online'
               : status.services
-                  .filter((s) => !/online/i.test(s.status))
+                  .filter((s) => !isUp(s.status))
                   .map((s) => `${s.name} ${s.status}`)
                   .join(', ')}
           </span>
@@ -270,7 +272,7 @@ function GameStatusBar() {
           <div className="split-legend" style={{ marginTop: 12 }}>
             {status.services.map((s) => (
               <span key={s.name} title={s.details?.join('\n')}>
-                <span className="dot" style={{ background: /online/i.test(s.status) ? 'var(--win)' : 'var(--loss)' }} />
+                <span className="dot" style={{ background: isUp(s.status) ? 'var(--win)' : 'var(--loss)' }} />
                 {s.name}: {s.status}
               </span>
             ))}

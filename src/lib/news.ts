@@ -110,7 +110,10 @@ interface SteamNewsItem {
 async function fetchSteamNews(limit: number): Promise<NewsItem[]> {
   const url =
     `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/` +
-    `?appid=${STEAM_APP_ID}&count=${limit}&maxlength=300&format=json`;
+    `?appid=${STEAM_APP_ID}&count=${limit}&maxlength=300&format=json` +
+    // Nur offizielle Ankündigungen — ohne Filter mischt Steam fremde
+    // Newsseiten in anderen Sprachen bei (z. B. russische Artikel).
+    `&feeds=steam_community_announcements`;
   const res = await fetch(url, { next: { revalidate: 1800 } });
   if (!res.ok) throw new Error(`Steam news HTTP ${res.status}`);
   const data = (await res.json()) as { appnews?: { newsitems?: SteamNewsItem[] } };

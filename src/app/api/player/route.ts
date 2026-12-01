@@ -80,13 +80,17 @@ export async function GET(request: Request) {
     // Surface credential/config errors clearly, but don't leak internals otherwise.
     const isConfig =
       message.includes('R6DATA_API_KEY') || message.includes('invalid API key');
+    // 503 = Arenyze-Statsdienst überlastet (z. B. am Season-Start) — klar sagen.
+    const isOverloaded = message.includes('HTTP 503');
     return NextResponse.json(
       {
         error: isConfig
           ? message
-          : 'Daten konnten nicht abgerufen werden. Eventuell ist die R6Data-API gerade nicht erreichbar.',
+          : isOverloaded
+            ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte in ein paar Minuten erneut versuchen.'
+            : 'Daten konnten nicht abgerufen werden. Eventuell ist die R6Data-API gerade nicht erreichbar.',
       },
-      { status: isConfig ? 500 : 502 },
+      { status: isConfig ? 500 : isOverloaded ? 503 : 502, ...noStore },
     );
   }
 }

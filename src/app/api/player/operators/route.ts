@@ -64,9 +64,14 @@ export async function GET(request: Request) {
     return NextResponse.json(result, { headers: { 'Cache-Control': CACHE_HEADER } });
   } catch (err) {
     console.error('[r6-tracker] operator stats failed:', err);
+    const overloaded = err instanceof Error && err.message.includes('HTTP 503');
     return NextResponse.json(
-      { error: 'Operator-Daten konnten nicht geladen werden.' },
-      { status: 502 },
+      {
+        error: overloaded
+          ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte gleich nochmal versuchen.'
+          : 'Operator-Daten konnten nicht geladen werden.',
+      },
+      { status: overloaded ? 503 : 502 },
     );
   }
 }
