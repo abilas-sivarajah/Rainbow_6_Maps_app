@@ -1,14 +1,24 @@
 import { NextResponse } from 'next/server';
 
 import { TRACKER_ENABLED } from '@/lib/features';
-import { getLeaderboard, hasR6DataKey, type LeaderboardEntry } from '@/lib/r6data';
+import {
+  getLeaderboard,
+  hasR6DataKey,
+  type LeaderboardEntry,
+  type LeaderboardPlatform,
+  type LegendsRegion,
+} from '@/lib/r6data';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Die Bestenliste ändert sich nicht sekündlich — 5 Minuten Edge-Cache schonen
+// Die Bestenliste ändert sich nicht sekündlich — 10 Minuten Edge-Cache schonen
 // das R6Data-Kontingent, wenn mehrere Besucher die Seite öffnen.
-const CACHE_HEADER = 's-maxage=300, stale-while-revalidate=600';
+const CACHE_HEADER = 's-maxage=600, stale-while-revalidate=1200';
+
+const PLATFORMS: LeaderboardPlatform[] = ['pc', 'psn', 'xbl'];
+const REGIONS: LegendsRegion[] = ['EUMENA', 'NCSA', 'APAC'];
+const MAX_PAGE = 50; // API liefert Seite 1–50 (je 100 Einträge)
 
 function demoLeaderboard(page: number): LeaderboardEntry[] {
   const names = [
@@ -32,8 +42,19 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url);
-  const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
-  const platform = searchParams.get('platform') === 'console' ? 'console' : 'pc';
+  const page = Math.min(MAX_PAGE, Math.max(1, Math.floor(Number(searchParams.get('page') ?? '1')) || 1));
+  // "console" (alte Clients) → PlayStation; v2 kennt nur pc | psn | xbl.
+  const rawPlatform = searchParams.get('platform') === 'console' ? 'psn' : searchParams.get('platform');
+  const platform: LeaderboardPlatform = PLATFORMS.includes(rawPlatform as LeaderboardPlatform)
+    ? (rawPlatform as LeaderboardPlatform)
+    : 'pc';
+  const rawRegion = (searchParams.get('region') ?? 'EUMENA').toUpperCase();
+  const legendsRegion =
+    searchParams.get('type') === 'legends'
+      ? REGIONS.includes(rawRegion as LegendsRegion)
+        ? (rawRegion as LegendsRegion)
+        : 'EUMENA'
+      : undefined;
 
   if (process.env.R6_DEMO === '1') {
     return NextResponse.json(demoLeaderboard(page), {
@@ -49,7 +70,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const entries = await getLeaderboard(page, platform);
+    const entries = await getLeaderboard(page, platform, legendsRegion);
     return NextResponse.json(entries, {
       headers: { 'Cache-Control': CACHE_HEADER },
     });

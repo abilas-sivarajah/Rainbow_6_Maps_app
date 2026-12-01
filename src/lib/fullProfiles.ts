@@ -110,6 +110,8 @@ function toBoard(fp: RawFullProfile): BoardStats {
 export interface FullProfiles {
   ranked: BoardStats | null;
   casual: BoardStats | null;
+  /** Alle Boards (ranked, standard, casual, event, warmup …) mit Daten. */
+  boards: Array<{ id: string; board: BoardStats }>;
   seasonId: number;
 }
 
@@ -119,13 +121,16 @@ export function parseFullProfiles(data: FullProfilesData): FullProfiles {
     data.platform_families_full_profiles?.[0]?.board_ids_full_profiles ?? [];
   let ranked: BoardStats | null = null;
   let casual: BoardStats | null = null;
+  const all: Array<{ id: string; board: BoardStats }> = [];
   let seasonId = 0;
   for (const b of boards) {
     const fp = b.full_profiles?.[0];
     if (!fp) continue;
     seasonId = fp.season_id ?? fp.profile?.season_id ?? seasonId;
-    if (b.board_id === 'ranked') ranked = toBoard(fp);
-    else if (b.board_id === 'casual') casual = toBoard(fp);
+    const board = toBoard(fp);
+    if (b.board_id) all.push({ id: b.board_id, board });
+    if (b.board_id === 'ranked') ranked = board;
+    else if (b.board_id === 'casual') casual = board;
   }
-  return { ranked, casual, seasonId };
+  return { ranked, casual, boards: all, seasonId };
 }

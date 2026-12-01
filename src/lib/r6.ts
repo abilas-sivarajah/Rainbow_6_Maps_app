@@ -13,7 +13,7 @@ export async function getPlayerData(
   if (!hasR6DataKey()) {
     throw new Error(
       'R6DATA_API_KEY fehlt: Ohne Key kann der Tracker keine Livedaten laden ' +
-        '(Key von r6data.com, oder R6_DEMO=1 für den Demo-Modus).',
+        '(Key von r6.arenyze.com, ehemals r6data.com, oder R6_DEMO=1 für den Demo-Modus).',
     );
   }
   return getPlayerDataViaR6Data(platform, username);

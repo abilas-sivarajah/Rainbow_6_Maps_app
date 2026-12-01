@@ -1,4 +1,4 @@
-import type { PlayerData, Platform, PlayerMatchStat } from './types';
+import type { OperatorStatsResult, PlayerData, Platform, PlayerMatchStat } from './types';
 
 // Self-contained mock data so the app can be demoed without Ubisoft credentials
 // or outbound network access. Enabled via R6_DEMO=1. Icons are inline SVG data
@@ -106,7 +106,7 @@ export function getDemoPlayer(
     };
   };
 
-  return {
+  const player: PlayerData = {
     id: 'demo-0000-0000-0000-000000000000',
     username: name,
     platform,
@@ -202,6 +202,73 @@ export function getDemoPlayer(
       mkMatch('2026-07-12T21:10:00Z', 'loss', -24, 3922, 'Emerald 4', EMERALD, 'E', 'Bank', 5, 7, [7, 9, 3]),
     ],
     matches: [],
+  };
+
+  // Neue v2-Felder: Playlists, Season-Segmente aller Playlists, Operator-Tabelle.
+  const standard = { ...player.casual!, current: { ...player.casual!.current, name: 'Unranked' } };
+  player.playlists = [
+    { id: 'ranked', label: 'Ranked', board: player.ranked! },
+    { id: 'standard', label: 'Unranked', board: { ...standard, wins: 96, losses: 81, matches: 180, winRate: '54.2%', kills: 1290, deaths: 1170, kd: 1.1 } },
+    { id: 'casual', label: 'Quick Match', board: player.casual! },
+  ];
+  player.seasonStats = [
+    ...player.history.map((h) => ({ ...h, mode: 'ranked' })),
+    ...player.history.map((h) => ({
+      ...h,
+      mode: 'standard',
+      wins: Math.round(h.wins * 0.6),
+      losses: Math.round(h.losses * 0.6),
+      matches: Math.round(h.matches * 0.6),
+    })),
+  ].sort((a, b) => b.seasonId - a.seasonId);
+  player.history = player.history.map((h) => ({ ...h, mode: 'ranked' }));
+  player.currentSeasonId = 39;
+  player.operatorStats = getDemoOperatorStats('', 'ranked');
+  return player;
+}
+
+/** Mock-Operator-Tabelle für den Demo-Modus (auch für /api/player/operators). */
+export function getDemoOperatorStats(seasonYear: string, mode: string): OperatorStatsResult {
+  // Andere Filter → leicht skalierte Werte, damit der Filterwechsel sichtbar ist.
+  const f = seasonYear === 'all' ? 3 : mode === 'ranked' ? 1 : 0.6;
+  const base: Array<[string, string, string, string, number, number, number, number]> = [
+    // name, side, color, letter, rounds, kills, deaths, winPct
+    ['Ash', 'Attacker', '#e74c3c', 'A', 420, 380, 300, 55.1],
+    ['Jäger', 'Defender', '#27ae60', 'J', 388, 330, 280, 54.0],
+    ['Thatcher', 'Attacker', '#2980b9', 'T', 295, 210, 205, 52.3],
+    ['Bandit', 'Defender', '#f1c40f', 'B', 270, 230, 200, 53.8],
+    ['Smoke', 'Defender', '#8e44ad', 'S', 240, 190, 185, 51.9],
+    ['Sledge', 'Attacker', '#e67e22', 'Sl', 205, 150, 160, 50.4],
+  ];
+  return {
+    seasonYear: seasonYear || 'Y9S3',
+    seasonNumber: seasonYear === 'all' ? null : 39,
+    mode,
+    operators: base.map(([name, side, color, letter, rounds, kills, deaths, winPct]) => {
+      const r = Math.round(rounds * f);
+      const k = Math.round(kills * f);
+      const d = Math.round(deaths * f);
+      return {
+        name,
+        icon: opIcon(color, letter),
+        side,
+        rounds: r,
+        roundWinPct: winPct,
+        matches: Math.round(r / 7),
+        kills: k,
+        deaths: d,
+        assists: Math.round(k * 0.35),
+        kd: d > 0 ? Math.round((k / d) * 100) / 100 : k,
+        headshotPct: 44.5,
+        headshots: Math.round(k * 0.445),
+        kpr: r > 0 ? Math.round((k / r) * 100) / 100 : 0,
+        aces: Math.round(f * 2),
+        clutches: Math.round(r * 0.03),
+        firstBloods: Math.round(r * 0.12),
+        firstDeaths: Math.round(r * 0.1),
+        playtimeH: Math.round(r * 0.05 * 10) / 10,
+      };
+    }),
   };
 }
 

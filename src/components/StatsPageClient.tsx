@@ -97,8 +97,47 @@ interface LeaderboardEntry {
 interface GameStatus {
   playersOnline: number | null;
   monthlyActive: number | null;
-  services: Array<{ name: string; status: string }>;
+  steamConcurrent?: number | null;
+  totalRegistered?: number | null;
+  platforms?: { pc: number; playstation: number; xbox: number } | null;
+  lastUpdated?: string | null;
+  services: Array<{ name: string; status: string; details?: string[] }>;
+  twitch?: {
+    viewers: number;
+    peakViewers: number;
+    liveChannels: number;
+    followers: number;
+    categoryRank: number | null;
+  } | null;
 }
+
+type LbPlatform = 'pc' | 'psn' | 'xbl';
+type LbRegion = 'EUMENA' | 'NCSA' | 'APAC';
+
+const LB_PLATFORMS: Array<{ value: LbPlatform; label: string; search: Platform }> = [
+  { value: 'pc', label: 'PC', search: 'uplay' },
+  { value: 'psn', label: 'PlayStation', search: 'psn' },
+  { value: 'xbl', label: 'Xbox', search: 'xbl' },
+];
+
+const LB_REGIONS: Array<{ value: LbRegion; label: string }> = [
+  { value: 'EUMENA', label: 'Europa / MENA' },
+  { value: 'NCSA', label: 'Amerika' },
+  { value: 'APAC', label: 'Asien / Pazifik' },
+];
+
+const LB_MAX_PAGE = 50;
+
+/** Kompakte Zahl: 15.300.000 → "15,3 Mio.", 72.000 → "72.000". */
+function compact(n: number): string {
+  if (n >= 1_000_000) {
+    return `${(n / 1_000_000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Mio.`;
+  }
+  return n.toLocaleString('de-DE');
+}
+
+/** Leaderboard-IDs sind teils Profil-UUIDs statt Namen — die sind nicht suchbar. */
+const looksLikeUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
 function PlayerSkeleton() {
   return (
@@ -130,7 +169,7 @@ function PlayerSkeleton() {
   );
 }
 
-/** Kompakte Zeile: Live-Spielerzahl + Serverstatus (aus /api/gamestatus). */
+/** Live-Panel: Spielerzahlen, Plattform-Verteilung, Serverstatus, Twitch (aus /api/gamestatus). */
 function GameStatusBar() {
   const [status, setStatus] = useState<GameStatus | null>(null);
 
@@ -152,52 +191,123 @@ function GameStatusBar() {
   const allOnline =
     status.services.length > 0 &&
     status.services.every((s) => /online/i.test(s.status));
+  const p = status.platforms;
+  const pTotal = p ? p.pc + p.playstation + p.xbox : 0;
+  const split = p && pTotal > 0
+    ? [
+        { label: 'PC', value: p.pc, color: 'var(--accent-2)' },
+        { label: 'PlayStation', value: p.playstation, color: '#3b82f6' },
+        { label: 'Xbox', value: p.xbox, color: '#10b981' },
+      ]
+    : null;
+  const tw = status.twitch;
+  const updated = status.lastUpdated ? new Date(status.lastUpdated) : null;
+
+  const stats: Array<{ value: string; label: string }> = [];
+  if (status.playersOnline != null) stats.push({ value: compact(status.playersOnline), label: '👥 gerade online (geschätzt)' });
+  if (status.steamConcurrent != null) stats.push({ value: compact(status.steamConcurrent), label: '🎮 auf Steam online' });
+  if (status.monthlyActive != null) stats.push({ value: compact(status.monthlyActive), label: '📆 aktive Spieler / Monat' });
+  if (status.totalRegistered != null) stats.push({ value: compact(status.totalRegistered), label: '🧾 registrierte Spieler' });
+  if (tw) {
+    stats.push({ value: compact(tw.viewers), label: `📺 Twitch-Zuschauer (Peak ${compact(tw.peakViewers)})` });
+    stats.push({ value: compact(tw.liveChannels), label: '🔴 Live-Kanäle auf Twitch' });
+  }
 
   return (
-    <div
-      className="card"
-      style={{
-        marginTop: 20,
-        padding: '12px 18px',
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '8px 24px',
-        justifyContent: 'center',
-        fontSize: '0.85rem',
-        color: 'var(--text-muted)',
-      }}
-    >
-      {status.playersOnline != null ? (
-        <span>
-          👥 <strong style={{ color: 'var(--text)' }}>{status.playersOnline.toLocaleString('de-DE')}</strong> gerade online
-        </span>
-      ) : null}
-      {status.monthlyActive != null ? (
-        <span>
-          📆 <strong style={{ color: 'var(--text)' }}>{(status.monthlyActive / 1_000_000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Mio.</strong> aktive Spieler/Monat
-        </span>
-      ) : null}
-      {status.services.length > 0 ? (
-        <span title={status.services.map((s) => `${s.name}: ${s.status}`).join(' · ')}>
-          <span style={{ color: allOnline ? 'var(--win)' : 'var(--loss)' }}>●</span>{' '}
-          Server: {allOnline ? 'alle online' : status.services.filter((s) => !/online/i.test(s.status)).map((s) => `${s.name} ${s.status}`).join(', ')}
-        </span>
-      ) : null}
+    <div className="section" style={{ marginTop: 20 }}>
+      <p className="section-title">
+        <span>📡 Live-Status</span>
+        {status.services.length > 0 ? (
+          <span
+            style={{ fontSize: '0.78rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}
+            title={status.services
+              .map((s) => `${s.name}: ${s.status}${s.details?.length ? ` (${s.details.join(', ')})` : ''}`)
+              .join('\n')}
+          >
+            <span style={{ color: allOnline ? 'var(--win)' : 'var(--loss)' }}>●</span>{' '}
+            Server:{' '}
+            {allOnline
+              ? 'alle online'
+              : status.services
+                  .filter((s) => !/online/i.test(s.status))
+                  .map((s) => `${s.name} ${s.status}`)
+                  .join(', ')}
+          </span>
+        ) : null}
+      </p>
+      <div className="card" style={{ padding: '14px 18px' }}>
+        {stats.length > 0 ? (
+          <div className="live-grid">
+            {stats.map((s) => (
+              <div key={s.label} className="live-stat">
+                <div className="value">{s.value}</div>
+                <div className="label">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {split ? (
+          <div style={{ marginTop: 16 }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Monatlich aktive Spieler nach Plattform
+            </div>
+            <div className="split-bar" role="img" aria-label="Verteilung nach Plattform">
+              {split.map((s) => (
+                <span key={s.label} style={{ width: `${(s.value / pTotal) * 100}%`, background: s.color }} />
+              ))}
+            </div>
+            <div className="split-legend">
+              {split.map((s) => (
+                <span key={s.label}>
+                  <span className="dot" style={{ background: s.color }} />
+                  {s.label} {((s.value / pTotal) * 100).toFixed(0)}% · {compact(s.value)}
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : null}
+        {status.services.length > 0 ? (
+          <div className="split-legend" style={{ marginTop: 12 }}>
+            {status.services.map((s) => (
+              <span key={s.name} title={s.details?.join('\n')}>
+                <span className="dot" style={{ background: /online/i.test(s.status) ? 'var(--win)' : 'var(--loss)' }} />
+                {s.name}: {s.status}
+              </span>
+            ))}
+          </div>
+        ) : null}
+        {updated && !Number.isNaN(updated.getTime()) ? (
+          <div style={{ marginTop: 10, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            Schätzwerte von R6Data/Arenyze · Stand {updated.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} Uhr
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
 
-/** Top-Spieler-Bestenliste (aus /api/leaderboard), Klick auf Namen sucht den Spieler. */
-function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
+/**
+ * Bestenliste (aus /api/leaderboard): Top-RP je Plattform oder die
+ * Legend-Division einer Region. Klick auf einen Namen sucht den Spieler auf
+ * der passenden Plattform.
+ */
+function Leaderboard({ onSelect }: { onSelect: (name: string, platform: Platform) => void }) {
   const [entries, setEntries] = useState<LeaderboardEntry[] | null>(null);
-  const [platform, setPlatform] = useState<'pc' | 'console'>('pc');
+  const [platform, setPlatform] = useState<LbPlatform>('pc');
+  const [legends, setLegends] = useState(false);
+  const [region, setRegion] = useState<LbRegion>('EUMENA');
   const [page, setPage] = useState(1);
-  // true bei Erstladung; bei Seiten-/Plattformwechsel setzen es die Handler.
+  // true bei Erstladung; bei Seiten-/Filterwechsel setzen es die Handler.
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/leaderboard?page=${page}&platform=${platform}`)
+    const params = new URLSearchParams({ page: String(page), platform });
+    if (legends) {
+      params.set('type', 'legends');
+      params.set('region', region);
+    }
+    fetch(`/api/leaderboard?${params.toString()}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((list) => {
         if (!cancelled) setEntries(Array.isArray(list) ? list : []);
@@ -211,41 +321,74 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
     return () => {
       cancelled = true;
     };
-  }, [page, platform]);
+  }, [page, platform, legends, region]);
 
+  // Filterwechsel: zurück auf Seite 1 und Ladezustand setzen (im Handler,
+  // nicht im Effect — vermeidet kaskadierende Renders).
+  const change = (fn: () => void) => {
+    fn();
+    setPage(1);
+    setLoading(true);
+  };
+
+  // Erste Ladung fehlgeschlagen/leer → Sektion ganz ausblenden (wie bisher).
   if (entries === null && !loading) return null;
-  if (entries !== null && entries.length === 0 && page === 1) return null;
+  if (entries !== null && entries.length === 0 && page === 1 && !legends && platform === 'pc' && !loading) {
+    return null;
+  }
+
+  const searchPlatform = LB_PLATFORMS.find((p) => p.value === platform)?.search ?? 'uplay';
+  const platformLabel = LB_PLATFORMS.find((p) => p.value === platform)?.label ?? 'PC';
+  const list = entries ?? [];
 
   return (
     <div className="section">
       <p className="section-title">
-        <span>🏆 Top-Spieler ({platform === 'pc' ? 'PC' : 'Konsole'})</span>
-        <span style={{ display: 'flex', gap: 8 }}>
-          <button
-            className="badge"
-            style={{ cursor: 'pointer', opacity: platform === 'pc' ? 1 : 0.55 }}
-            onClick={() => {
-              setPlatform('pc');
-              setPage(1);
-              setLoading(true);
-            }}
-          >
-            PC
-          </button>
-          <button
-            className="badge"
-            style={{ cursor: 'pointer', opacity: platform === 'console' ? 1 : 0.55 }}
-            onClick={() => {
-              setPlatform('console');
-              setPage(1);
-              setLoading(true);
-            }}
-          >
-            Konsole
-          </button>
+        <span>
+          🏆 {legends ? 'Legend-Division' : 'Top-Spieler'} ({platformLabel}
+          {legends ? ` · ${LB_REGIONS.find((r) => r.value === region)?.label}` : ''})
         </span>
       </p>
-      <div className="card" style={{ padding: '10px 18px' }}>
+      <div className="filter-bar">
+        <div className="seg-group" role="group" aria-label="Bestenliste">
+          <button className={`seg-btn ${!legends ? 'active' : ''}`} onClick={() => change(() => setLegends(false))}>
+            Top RP
+          </button>
+          <button
+            className={`seg-btn ${legends ? 'active' : ''}`}
+            onClick={() => change(() => setLegends(true))}
+            title="Die Legend-Division: die besten Champions je Region"
+          >
+            Legends
+          </button>
+        </div>
+        <div className="seg-group" role="group" aria-label="Plattform">
+          {LB_PLATFORMS.map((p) => (
+            <button
+              key={p.value}
+              className={`seg-btn ${platform === p.value ? 'active' : ''}`}
+              onClick={() => change(() => setPlatform(p.value))}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        {legends ? (
+          <div className="seg-group" role="group" aria-label="Region">
+            {LB_REGIONS.map((r) => (
+              <button
+                key={r.value}
+                className={`seg-btn ${region === r.value ? 'active' : ''}`}
+                onClick={() => change(() => setRegion(r.value))}
+                title={r.label}
+              >
+                {r.value}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <div className={`card ${loading && list.length > 0 ? 'table-loading' : ''}`} style={{ padding: '10px 18px' }}>
         <div className="table-scroll">
           <table className="team-table">
             <thead>
@@ -258,39 +401,54 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
               </tr>
             </thead>
             <tbody>
-              {(entries ?? []).map((e) => (
+              {list.map((e) => (
                 <tr key={`${e.position}-${e.id}`}>
-                  <td style={{ color: 'var(--text-muted)' }}>{e.position}</td>
+                  <td style={{ color: e.position <= 3 ? 'var(--accent-2)' : 'var(--text-muted)', fontWeight: e.position <= 3 ? 800 : 400 }}>
+                    {e.position}
+                  </td>
                   <td className="team-player-name">
-                    <button
-                      onClick={() => onSelect(e.id)}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: 'var(--accent-2)',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        padding: 0,
-                        font: 'inherit',
-                      }}
-                      title={`${e.id} im Tracker suchen`}
-                    >
-                      {e.id}
-                    </button>
+                    {looksLikeUuid(e.id) ? (
+                      <span style={{ color: 'var(--text-muted)' }} title={e.id}>
+                        Spieler {e.id.slice(0, 8)}…
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => onSelect(e.id, searchPlatform)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--accent-2)',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          padding: 0,
+                          font: 'inherit',
+                        }}
+                        title={`${e.id} im Tracker suchen`}
+                      >
+                        {e.id}
+                      </button>
+                    )}
                   </td>
                   <td style={{ textAlign: 'center', fontWeight: 700 }}>
                     {e.rankPoints.toLocaleString('de-DE')}
                   </td>
-                  <td style={{ textAlign: 'center' }}>{e.kd.toFixed(2)}</td>
+                  <td style={{ textAlign: 'center' }}>{e.kd > 0 ? e.kd.toFixed(2) : '–'}</td>
                   <td style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                    {e.matchesPlayed}
+                    {e.matchesPlayed > 0 ? e.matchesPlayed : '–'}
                   </td>
                 </tr>
               ))}
-              {loading && (entries ?? []).length === 0 ? (
+              {loading && list.length === 0 ? (
                 <tr>
                   <td colSpan={5} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 20 }}>
                     Bestenliste wird geladen…
+                  </td>
+                </tr>
+              ) : null}
+              {!loading && list.length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 20 }}>
+                    Keine Einträge für diese Auswahl.
                   </td>
                 </tr>
               ) : null}
@@ -310,14 +468,14 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
             ← Zurück
           </button>
           <span style={{ alignSelf: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            Seite {page}
+            Seite {page} / {LB_MAX_PAGE}
           </span>
           <button
             className="badge"
             style={{ cursor: 'pointer', opacity: loading ? 0.5 : 1 }}
-            disabled={loading || (entries ?? []).length === 0}
+            disabled={loading || list.length === 0 || page >= LB_MAX_PAGE}
             onClick={() => {
-              setPage((p) => p + 1);
+              setPage((p) => Math.min(LB_MAX_PAGE, p + 1));
               setLoading(true);
             }}
           >
@@ -338,10 +496,6 @@ export function StatsPageClient() {
   const [searched, setSearched] = useState(false);
   // Zuletzt gesuchter Spieler — für den "Neu laden"-Button im Profil.
   const [lastSearch, setLastSearch] = useState<{ name: string; plat: Platform } | null>(null);
-  // Unsichtbares iframe mit der r6data.com-Profilseite: deren Seite (samt
-  // eigenem JavaScript) stößt die Aktualisierung aus Ubisoft an — der reine
-  // API-Abruf und auch ein serverseitiger Seiten-Ping tun das nachweislich
-  // nicht. Läuft im Browser des Nutzers, wie ein manueller Besuch.
   // true, solange noch stille Hintergrund-Aktualisierungen ausstehen.
   const [autoUpdating, setAutoUpdating] = useState(false);
   // Laufnummer der Suche + Timer der stillen Hintergrund-Aktualisierung.
@@ -431,12 +585,12 @@ export function StatsPageClient() {
     void runSearch(username.trim(), platform);
   }
 
-  // Klick in der Bestenliste: Namen übernehmen und direkt suchen. Die
-  // Leaderboard-Plattform "pc" entspricht uplay; für "console" lässt sich die
-  // konkrete Plattform (psn/xbl) nicht ableiten — der Nutzer wählt dann selbst.
-  const searchFromLeaderboard = (name: string) => {
+  // Klick in der Bestenliste: Namen + Plattform der Liste übernehmen und
+  // direkt suchen (vorher wurde fälschlich die Plattform des Suchfelds genutzt).
+  const searchFromLeaderboard = (name: string, plat: Platform) => {
     setUsername(name);
-    void runSearch(name, platform);
+    setPlatform(plat);
+    void runSearch(name, plat);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -450,7 +604,8 @@ export function StatsPageClient() {
         </h1>
         <p>
           Gib einen Rainbow Six Siege Nutzernamen ein, um Ränge, den
-          Saison-Verlauf und Statistiken abzurufen. Im stats.cc-Stil gestaltet.
+          Saison-Verlauf, Operator-Statistiken je Season/Playlist und mehr
+          abzurufen. Im stats.cc-/tracker.gg-Stil gestaltet.
         </p>
       </div>
 

@@ -32,6 +32,8 @@ export interface SeasonRank {
   seasonId: number;
   seasonName: string;
   seasonColor?: string;
+  /** Playlist des Segments: ranked | standard | casual | event | warmup … */
+  mode?: string;
   region: string;
   rank: RankInfo;
   maxRank: RankInfo;
@@ -53,6 +55,43 @@ export interface OperatorBrief {
   winRate: string;
   matches: number;
   playtime: number;
+}
+
+/** Ausführliche Operator-Zeile (tracker.gg-Stil), aus v2 /operators. */
+export interface OperatorDetail {
+  name: string;
+  icon: string;
+  side: string; // 'Attacker' | 'Defender'
+  rounds: number;
+  roundWinPct: number;
+  matches: number;
+  kills: number;
+  deaths: number;
+  assists: number;
+  kd: number;
+  headshotPct: number;
+  headshots: number;
+  kpr: number;
+  aces: number;
+  clutches: number;
+  firstBloods: number;
+  firstDeaths: number;
+  playtimeH: number;
+}
+
+/** Operator-Statistik für eine Season/Playlist-Kombination. */
+export interface OperatorStatsResult {
+  seasonYear: string; // z. B. "Y11S4" oder "all"
+  seasonNumber: number | null;
+  mode: string; // ranked | standard | quick-match | dual-front | siege-cup | all
+  operators: OperatorDetail[];
+}
+
+/** Board einer Playlist der aktuellen Season (Ranked, Unranked, Quick Match …). */
+export interface PlaylistBoard {
+  id: string; // board_id aus full_profiles
+  label: string;
+  board: BoardStats;
 }
 
 export interface GeneralStats {
@@ -121,10 +160,18 @@ export interface PlayerData {
   banAlerts?: Array<{ reason: string; date: string; reversed: boolean }>;
   inactiveSeasons?: number; // how many seasons behind the current one (0 = active)
   history: SeasonRank[];
+  /** Season-Segmente aller Playlists (history = nur Ranked). */
+  seasonStats?: SeasonRank[];
+  /** Alle Playlist-Boards der aktuellen Season. */
+  playlists?: PlaylistBoard[];
+  /** Nummer der aktuellen Season (z. B. 44), für Season-Filter. */
+  currentSeasonId?: number;
   rankHistory?: RankHistoryPoint[];
   recentMatches?: RecentMatch[];
   general: GeneralStats | null;
   topOperators: OperatorBrief[];
+  /** Vollständige Operator-Tabelle (Standardfilter: Ranked). */
+  operatorStats?: OperatorStatsResult | null;
   // Match-by-match history is not exposed by Ubisoft's unofficial API.
   // Reserved so the UI/struct is ready when a match source is wired up later.
   matches: unknown[];

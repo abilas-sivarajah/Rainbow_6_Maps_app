@@ -6,18 +6,25 @@ import { getGameStatus, hasR6DataKey, type GameStatus } from '@/lib/r6data';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Spielerzahlen/Serverstatus sind Momentaufnahmen — 5 Minuten Cache reichen
-// und schonen das R6Data-Kontingent.
-const CACHE_HEADER = 's-maxage=300, stale-while-revalidate=600';
+// Spielerzahlen/Serverstatus/Twitch sind Momentaufnahmen — 10 Minuten Cache
+// reichen und schonen das R6Data-Kontingent (3 API-Aufrufe pro Auffrischung).
+const CACHE_HEADER = 's-maxage=600, stale-while-revalidate=1200';
+
+const DEMO_SERVICES = ['Game Services: Online', 'Online Features: Online'];
 
 const DEMO_STATUS: GameStatus = {
   playersOnline: 127739,
   monthlyActive: 15300000,
+  steamConcurrent: 72000,
+  totalRegistered: 100000000,
+  platforms: { pc: 6817500, playstation: 5302500, xbox: 3030000 },
+  lastUpdated: '2026-07-13T12:00:00.000Z',
   services: [
-    { name: 'PC', status: 'Online' },
-    { name: 'PlayStation', status: 'Online' },
-    { name: 'Xbox', status: 'Online' },
+    { name: 'PC', status: 'Online', details: DEMO_SERVICES },
+    { name: 'PlayStation', status: 'Online', details: DEMO_SERVICES },
+    { name: 'Xbox', status: 'Online', details: DEMO_SERVICES },
   ],
+  twitch: { viewers: 4868, peakViewers: 33505, liveChannels: 2100, followers: 19300000, categoryRank: 16 },
 };
 
 export async function GET() {

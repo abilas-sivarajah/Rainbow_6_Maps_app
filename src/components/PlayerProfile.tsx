@@ -1,9 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import OperatorStatsTable from '@/components/OperatorStatsTable';
 import RpChart from '@/components/RpChart';
 import { togglePlayerSaved, useIsPlayerSaved } from '@/lib/playerFavorites';
-import type { BoardStats, PlayerData, RecentMatch, OperatorBrief, SeasonRank, PlayerMatchStat } from '@/lib/types';
+import { playlistLabel, playlistSortKey } from '@/lib/playlists';
+import type {
+  BoardStats,
+  PlayerData,
+  PlaylistBoard,
+  RecentMatch,
+  OperatorBrief,
+  SeasonRank,
+  PlayerMatchStat,
+} from '@/lib/types';
 
 function getKdClass(kd: number): string {
   if (kd >= 1.2) return 'kd-high';
@@ -107,6 +117,43 @@ function RankCard({ title, board }: { title: string; board: BoardStats | null })
   );
 }
 
+/** Alle Playlists der aktuellen Season in einer Tabelle (tracker.gg-Stil). */
+function PlaylistsCard({ playlists }: { playlists: PlaylistBoard[] }) {
+  return (
+    <div className="card">
+      <p className="section-title">Playlists · aktuelle Season</p>
+      <div className="table-scroll">
+        <table className="team-table op-table">
+          <thead>
+            <tr>
+              <th>Playlist</th>
+              <th>Spiele</th>
+              <th>W / L</th>
+              <th>Win %</th>
+              <th>K/D</th>
+              <th>Kills</th>
+            </tr>
+          </thead>
+          <tbody>
+            {playlists.map((p) => (
+              <tr key={p.id}>
+                <td style={{ fontWeight: 700 }}>{p.label}</td>
+                <td>{p.board.matches.toLocaleString('de-DE')}</td>
+                <td>
+                  <span className="win">{p.board.wins}</span> – <span className="loss">{p.board.losses}</span>
+                </td>
+                <td>{p.board.winRate}</td>
+                <td className={getKdClass(p.board.kd)}>{p.board.kd}</td>
+                <td>{p.board.kills.toLocaleString('de-DE')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function Tile({ value, label }: { value: string | number | React.ReactNode; label: string }) {
   return (
     <div className="card tile">
@@ -194,6 +241,8 @@ function SeasonAccordionItem({
   isOpen: boolean;
   onToggle: () => void;
 }) {
+  // Rang/RP gibt es nur in Ranked; andere Playlists zeigen W/L und K/D.
+  const isRanked = !history.mode || history.mode === 'ranked';
   return (
     <div className={`accordion-item ${isOpen ? 'open' : ''}`}>
       <div className="accordion-header" onClick={onToggle}>
@@ -209,14 +258,27 @@ function SeasonAccordionItem({
           </span>
           <span className="match-date">{history.region || 'Global'}</span>
         </div>
-        <div className="match-change">{history.mmr} RP</div>
-        <div className="match-rank">
-          {history.rank.icon ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={history.rank.icon} alt={history.rank.name} />
-          ) : null}
-          <span>{history.rank.name}</span>
-        </div>
+        {isRanked ? (
+          <>
+            <div className="match-change">{history.mmr} RP</div>
+            <div className="match-rank">
+              {history.rank.icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={history.rank.icon} alt={history.rank.name} />
+              ) : null}
+              <span>{history.rank.name}</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="match-change">
+              <span className="win">{history.wins}</span> – <span className="loss">{history.losses}</span>
+            </div>
+            <div className="match-rank">
+              <span className={getKdClass(history.kd)}>K/D {history.kd}</span>
+            </div>
+          </>
+        )}
         <div className="accordion-trigger">▼</div>
       </div>
       {isOpen ? (
@@ -242,10 +304,12 @@ function SeasonAccordionItem({
               <div className="value">{history.matches}</div>
               <div className="label">Spiele</div>
             </div>
-            <div className="card tile">
-              <div className="value">{history.maxRank.name}</div>
-              <div className="label">Max. Rang · {history.maxRank.mmr} RP</div>
-            </div>
+            {isRanked ? (
+              <div className="card tile">
+                <div className="value">{history.maxRank.name}</div>
+                <div className="label">Max. Rang · {history.maxRank.mmr} RP</div>
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}
@@ -352,14 +416,45 @@ export default function PlayerProfile({
   const [activeTab, setActiveTab] = useState<'overview' | 'operators' | 'matches' | 'history'>('overview');
   const [opSortBy, setOpSortBy] = useState<'kills' | 'playtime' | 'kd' | 'winrate'>('kills');
   const [selectedMatch, setSelectedMatch] = useState<RecentMatch | null>(null);
-  const [expandedSeasons, setExpandedSeasons] = useState<Record<number, boolean>>({});
+  const [expandedSeasons, setExpandedSeasons] = useState<Record<string, boolean>>({});
+  const [historyMode, setHistoryMode] = useState('ranked');
 
-  const toggleSeason = (seasonId: number) => {
+  const toggleSeason = (key: string) => {
     setExpandedSeasons((prev) => ({
       ...prev,
-      [seasonId]: !prev[seasonId],
+      [key]: !prev[key],
     }));
   };
+
+  // Season-Verlauf je Playlist (seasonStats); ältere Antworten ohne
+  // seasonStats fallen auf den reinen Ranked-Verlauf zurück.
+  const allSeasons: SeasonRank[] = data.seasonStats ?? data.history.map((h) => ({ ...h, mode: 'ranked' }));
+  const historyModes = [...new Set(allSeasons.map((s) => s.mode ?? 'ranked'))].sort(
+    (a, b) => playlistSortKey(a) - playlistSortKey(b),
+  );
+  const visibleSeasons = allSeasons.filter((s) => (s.mode ?? 'ranked') === historyMode);
+
+  // Zusatz-Kennzahlen (Assists, Clutches, Aces, Entry) aus der Operator-Tabelle.
+  const opExtras = (() => {
+    const ops = data.operatorStats?.operators;
+    if (!ops || ops.length === 0) return null;
+    let assists = 0, aces = 0, clutches = 0, fb = 0, fd = 0, rounds = 0, kills = 0;
+    for (const o of ops) {
+      assists += o.assists;
+      aces += o.aces;
+      clutches += o.clutches;
+      fb += o.firstBloods;
+      fd += o.firstDeaths;
+      rounds += o.rounds;
+      kills += o.kills;
+    }
+    return { assists, aces, clutches, fb, fd, kpr: rounds > 0 ? kills / rounds : 0 };
+  })();
+  const statsScope = data.operatorStats?.seasonYear;
+  const careerTitle =
+    !statsScope || statsScope === 'all'
+      ? 'Ranked-Karriere-Stats'
+      : `Ranked-Stats · ${statsScope}`;
 
   // Nur Matches mit echten Details (Demo-Modus) sind klickbar — R6Data liefert
   // keine Match-Rosters, und erfundene "simulierte Lobbys" zeigen wir nicht an.
@@ -490,13 +585,13 @@ export default function PlayerProfile({
               ) : null}
               {' · '}
               <a
-                href={`https://r6data.com/stats?username=${encodeURIComponent(data.username)}&platform=${encodeURIComponent(data.platform)}`}
+                href={`https://r6.arenyze.com/stats?username=${encodeURIComponent(data.username)}&platform=${encodeURIComponent(data.platform)}`}
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: 'var(--accent-2)', textDecoration: 'underline' }}
-                title="Öffnet dein Profil auf r6data.com — das stößt dort die Aktualisierung an. Danach hier 'Neu laden' klicken."
+                title="Öffnet dein Profil auf r6.arenyze.com (ehemals r6data.com) — das stößt dort die Aktualisierung an. Danach hier 'Neu laden' klicken."
               >
-                r6data.com aktualisieren ↗
+                Arenyze-Profil aktualisieren ↗
               </a>
             </div>
           ) : null}
@@ -550,7 +645,11 @@ export default function PlayerProfile({
           {/* Current Ranks */}
           <div className="grid cols-2">
             <RankCard title="Ranked" board={data.ranked} />
-            <RankCard title="Casual" board={data.casual} />
+            {data.playlists && data.playlists.length > 0 ? (
+              <PlaylistsCard playlists={data.playlists} />
+            ) : (
+              <RankCard title="Quick Match" board={data.casual} />
+            )}
           </div>
 
           {/* RP graph over the current season */}
@@ -569,13 +668,29 @@ export default function PlayerProfile({
               jedes Match mehrfach und ist massiv zu hoch. */}
           {data.general ? (
             <div className="section">
-              <p className="section-title">Ranked-Karriere-Stats</p>
+              <p className="section-title">{careerTitle}</p>
               <div className="grid cols-3">
                 <Tile value={<span className={getKdClass(data.general.kd)}>{data.general.kd}</span>} label="K/D-Verhältnis" />
                 <Tile value={data.general.winRate} label="Runden-Winrate" />
-                <Tile value={data.general.matches.toLocaleString()} label="Runden gespielt" />
-                <Tile value={data.general.kills.toLocaleString()} label="Kills" />
+                <Tile value={data.general.matches.toLocaleString('de-DE')} label="Runden gespielt" />
+                <Tile value={data.general.kills.toLocaleString('de-DE')} label="Kills" />
                 <Tile value={data.general.headshotPercent} label="Headshots %" />
+                {opExtras ? (
+                  <>
+                    <Tile value={opExtras.kpr.toFixed(2)} label="Kills pro Runde" />
+                    <Tile value={opExtras.assists.toLocaleString('de-DE')} label="Assists" />
+                    <Tile
+                      value={
+                        <span className={opExtras.fb >= opExtras.fd ? 'win' : 'loss'}>
+                          {opExtras.fb} / {opExtras.fd}
+                        </span>
+                      }
+                      label="Opening Kills / Deaths"
+                    />
+                    <Tile value={opExtras.clutches.toLocaleString('de-DE')} label="Clutches" />
+                    <Tile value={opExtras.aces.toLocaleString('de-DE')} label="Aces" />
+                  </>
+                ) : null}
               </div>
             </div>
           ) : null}
@@ -625,7 +740,21 @@ export default function PlayerProfile({
       ) : null}
 
       {/* OPERATORS TAB */}
-      {activeTab === 'operators' ? (
+      {activeTab === 'operators' && data.operatorStats !== undefined ? (
+        <div className="section">
+          <p className="section-title">Operator-Leistung</p>
+          <OperatorStatsTable
+            key={`${data.platform}:${data.username}`}
+            username={data.username}
+            platform={data.platform}
+            initial={data.operatorStats}
+            currentSeasonId={data.currentSeasonId}
+          />
+        </div>
+      ) : null}
+
+      {/* Fallback für Antworten ohne operatorStats (alte Karten-Ansicht) */}
+      {activeTab === 'operators' && data.operatorStats === undefined ? (
         <div className="section">
           <div className="section-title">
             <span>Operator-Leistung</span>
@@ -680,16 +809,34 @@ export default function PlayerProfile({
       {activeTab === 'history' ? (
         <div className="section">
           <p className="section-title">Saisonverlauf (Klick zum Ausklappen)</p>
-          {data.history && data.history.length > 0 ? (
+          {historyModes.length > 1 || (historyModes.length === 1 && historyModes[0] !== historyMode) ? (
+            <div className="filter-bar">
+              <div className="seg-group" role="group" aria-label="Playlist">
+                {historyModes.map((m) => (
+                  <button
+                    key={m}
+                    className={`seg-btn ${historyMode === m ? 'active' : ''}`}
+                    onClick={() => setHistoryMode(m)}
+                  >
+                    {playlistLabel(m)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+          {visibleSeasons.length > 0 ? (
             <div className="matches-list">
-              {data.history.map((h) => (
-                <SeasonAccordionItem
-                  key={h.seasonId}
-                  history={h}
-                  isOpen={!!expandedSeasons[h.seasonId]}
-                  onToggle={() => toggleSeason(h.seasonId)}
-                />
-              ))}
+              {visibleSeasons.map((h) => {
+                const key = `${h.mode ?? 'ranked'}-${h.seasonId}`;
+                return (
+                  <SeasonAccordionItem
+                    key={key}
+                    history={h}
+                    isOpen={!!expandedSeasons[key]}
+                    onToggle={() => toggleSeason(key)}
+                  />
+                );
+              })}
             </div>
           ) : (
             <div className="card">

@@ -134,7 +134,13 @@ export async function getNews(lang: Language, limit = 6): Promise<NewsItem[]> {
     const items = await fetchUbisoftNews(lang, limit);
     if (items.length > 0) return items;
   } catch (err) {
-    console.error('[r6-news] Ubisoft news failed, trying Steam:', err);
+    // Seit Ende 2026 verlangt nimbus eine Autorisierung (HTTP 401) — der
+    // Steam-Fallback ist damit der Normalfall; nur kurz als Warnung loggen,
+    // statt bei jedem Aufruf einen Error-Stacktrace zu erzeugen.
+    console.warn(
+      '[r6-news] Ubisoft news unavailable, using Steam:',
+      err instanceof Error ? err.message : err,
+    );
   }
   return fetchSteamNews(limit);
 }

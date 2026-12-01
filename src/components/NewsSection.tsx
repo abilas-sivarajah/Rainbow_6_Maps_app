@@ -23,18 +23,20 @@ function formatDate(iso: string, lang: string): string {
  */
 export default function NewsSection() {
   const { t, language } = useLanguage();
-  const [items, setItems] = useState<NewsItem[] | null>(null);
+  // Ergebnis merkt sich seine Sprache — nach einem Sprachwechsel gelten die
+  // alten News sofort als "noch nicht geladen", ohne setState im Effect.
+  const [loaded, setLoaded] = useState<{ lang: string; items: NewsItem[] } | null>(null);
+  const items = loaded?.lang === language ? loaded.items : null;
 
   useEffect(() => {
     let cancelled = false;
-    setItems(null);
     fetch(`/api/news?lang=${language}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((data: { items?: NewsItem[] }) => {
-        if (!cancelled) setItems(Array.isArray(data.items) ? data.items : []);
+        if (!cancelled) setLoaded({ lang: language, items: Array.isArray(data.items) ? data.items : [] });
       })
       .catch(() => {
-        if (!cancelled) setItems([]);
+        if (!cancelled) setLoaded({ lang: language, items: [] });
       });
     return () => {
       cancelled = true;
