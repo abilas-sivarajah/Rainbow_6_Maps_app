@@ -224,6 +224,17 @@ export function getDemoPlayer(
   player.history = player.history.map((h) => ({ ...h, mode: 'ranked' }));
   player.currentSeasonId = 39;
   player.operatorStats = getDemoOperatorStats('', 'ranked');
+
+  // Demo-Name mit "limit" simuliert einen Teilausfall von R6Data (RP-Verlauf
+  // fehlt, Operator-Abruf am Stundenlimit) — zum Testen der Hinweise.
+  if (/limit/i.test(username)) {
+    player.rankHistory = [];
+    player.recentMatches = [];
+    player.operatorStats = null;
+    player.general = null;
+    player.topOperators = [];
+    player.dataWarnings = ['history', 'operators-limit'];
+  }
   return player;
 }
 

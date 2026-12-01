@@ -124,12 +124,15 @@ export default function OperatorStatsTable({
   platform,
   initial,
   currentSeasonId,
+  emptyText,
 }: {
   username: string;
   platform: Platform;
   /** Operator-Daten aus der Profilabfrage (Standardfilter: Ranked). */
   initial: OperatorStatsResult | null;
   currentSeasonId?: number;
+  /** Text, wenn der Standardfilter leer ist, weil R6Data nicht liefern konnte. */
+  emptyText?: string;
 }) {
   const [season, setSeason] = useState(''); // '' = Standard der API
   const [mode, setMode] = useState(DEFAULT_MODE);
@@ -342,7 +345,7 @@ export default function OperatorStatsTable({
       ) : !loading && !error ? (
         <div className="card">
           <p className="message info" style={{ margin: 0 }}>
-            Keine Operator-Daten für diese Auswahl.
+            {isDefault && emptyText ? emptyText : 'Keine Operator-Daten für diese Auswahl.'}
           </p>
         </div>
       ) : null}

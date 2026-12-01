@@ -18,6 +18,7 @@ import { parseFullProfiles, type FullProfilesData } from './fullProfiles';
 import { playlistLabel, playlistSortKey, seasonCode } from './playlists';
 import type {
   BoardStats,
+  DataWarning,
   GeneralStats,
   OperatorBrief,
   OperatorDetail,
@@ -735,13 +736,14 @@ export async function getPlayerDataViaR6Data(
   // Eine Suche = 2 API-Aufrufe (v1 brauchte 4): /v2/profile bündelt Boards,
   // Seasons, RP-Verlauf, Bans und Account; /v2/operators die Operatoren.
   // Parallel dazu: Refresh auf der Profilseite anstoßen (siehe oben).
+  const warnings: DataWarning[] = [];
   const [profile, operatorsRes] = await Promise.all([
     v2Get<ProfileV2Response | null>('/profile', base),
     v2Get<unknown>('/operators', { ...base, modes: 'ranked' }).catch((err) => {
-      console.error(
-        '[r6-tracker] R6Data operators failed (continuing):',
-        err instanceof Error ? err.message : err,
-      );
+      const msg = err instanceof Error ? err.message : String(err);
+      // 429 = Stundenlimit des API-Plans ("Too many uncached players this hour").
+      warnings.push(isRateLimit(msg) ? 'operators-limit' : 'operators');
+      console.warn('[r6-tracker] R6Data operators failed (continuing):', msg);
       return null;
     }),
     triggerR6DataRefresh(platform, username),
@@ -753,6 +755,9 @@ export async function getPlayerDataViaR6Data(
   if (profile.meta?.partial) {
     console.warn('[r6-tracker] R6Data profile is partial:', JSON.stringify(profile.meta.errors ?? {}));
   }
+  // RP-Verlauf fehlt (z. B. "Upstream budget exceeded" bei Arenyze) → ohne ihn
+  // gibt es weder Graph noch "letzte Matches"; das soll die UI klar sagen.
+  if (!profile.history || profile.meta?.errors?.history) warnings.push('history');
 
   const profiles = parseFullProfiles(profile.stats ?? {});
   const ranked = withRealRankIcons(profiles.ranked);
@@ -830,6 +835,12 @@ export async function getPlayerDataViaR6Data(
     general: aggregateGeneral(operators),
     topOperators: mapOperators(operators),
     operatorStats: toOperatorStatsResult(operatorsRes, 'ranked'),
+    dataWarnings: warnings.length ? warnings : undefined,
     matches: [],
   };
+}
+
+/** Fehlertext stammt von einem HTTP 429 (Rate-/Stundenlimit von R6Data)? */
+export function isRateLimit(message: string): boolean {
+  return /HTTP 429|too many/i.test(message);
 }

@@ -549,25 +549,43 @@ export function StatsPageClient() {
         d.recentMatches?.[0]?.date ??
         '';
       const baseline = newestOf(body as PlayerData);
+      // Ohne RP-Verlauf (Spieler ohne Ranked-Partien oder R6Data liefert ihn
+      // gerade nicht, z. B. "Upstream budget exceeded") lässt sich "neuere
+      // Daten" nicht erkennen — dann kostet die Kette nur Kontingent (bis zu
+      // 8 zusätzliche API-Aufrufe pro Suche) und bringt nichts.
+      if (!baseline || (body as PlayerData).dataWarnings?.includes('history')) {
+        setAutoUpdating(false);
+        return;
+      }
       const attempts = [6000, 15000, 35000, 70000];
       setAutoUpdating(true);
       const runAttempt = (idx: number) => {
         refreshTimer.current = setTimeout(async () => {
           if (searchGen.current !== gen) return;
           let updated = false;
+          let stop = false;
           try {
             const res2 = await fetch(url, { cache: 'no-store' });
             if (res2.ok) {
               const fresh: PlayerData = await res2.json();
               if (searchGen.current !== gen) return;
-              setData(fresh);
-              updated = newestOf(fresh) !== baseline;
+              // Antwort ohne Verlauf nicht übernehmen — sie würde Graph und
+              // Matches leeren, die wir gerade noch anzeigen.
+              if (newestOf(fresh)) {
+                setData(fresh);
+                updated = newestOf(fresh) !== baseline;
+              } else {
+                stop = true;
+              }
+            } else if (res2.status === 429 || res2.status === 503) {
+              // Limit/Überlastung: weiteres Nachfragen verschärft es nur.
+              stop = true;
             }
           } catch {
             // still: der bisherige Datenstand bleibt einfach stehen
           }
           if (searchGen.current !== gen) return;
-          if (!updated && idx + 1 < attempts.length) {
+          if (!updated && !stop && idx + 1 < attempts.length) {
             runAttempt(idx + 1);
           } else {
             setAutoUpdating(false);

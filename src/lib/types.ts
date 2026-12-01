@@ -145,6 +145,8 @@ export interface RecentMatch {
   details?: MatchDetails;
 }
 
+export type DataWarning = 'history' | 'operators-limit' | 'operators';
+
 export interface PlayerData {
   id: string;
   username: string;
@@ -172,6 +174,13 @@ export interface PlayerData {
   topOperators: OperatorBrief[];
   /** Vollständige Operator-Tabelle (Standardfilter: Ranked). */
   operatorStats?: OperatorStatsResult | null;
+  /**
+   * Teile, die R6Data diesmal nicht liefern konnte:
+   * - history: RP-Verlauf/Matches fehlen (z. B. "Upstream budget exceeded")
+   * - operators-limit: Operator-Abruf am Stundenlimit (HTTP 429)
+   * - operators: Operator-Abruf aus anderem Grund fehlgeschlagen
+   */
+  dataWarnings?: DataWarning[];
   // Match-by-match history is not exposed by Ubisoft's unofficial API.
   // Reserved so the UI/struct is ready when a match source is wired up later.
   matches: unknown[];

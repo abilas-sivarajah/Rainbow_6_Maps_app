@@ -7,6 +7,7 @@ import { togglePlayerSaved, useIsPlayerSaved } from '@/lib/playerFavorites';
 import { playlistLabel, playlistSortKey } from '@/lib/playlists';
 import type {
   BoardStats,
+  DataWarning,
   PlayerData,
   PlaylistBoard,
   RecentMatch,
@@ -34,6 +35,26 @@ function UpdatingBanner() {
       <div className="updating-track">
         <div className="updating-bar" />
       </div>
+    </div>
+  );
+}
+
+const WARNING_TEXT: Record<DataWarning, string> = {
+  history:
+    'RP-Verlauf und letzte Matches sind gerade nicht verfügbar – R6Data/Arenyze hat sein Abruf-Kontingent bei Ubisoft ausgeschöpft. Später über „Neu laden" erneut versuchen.',
+  'operators-limit':
+    'Operator-Statistiken sind gerade nicht verfügbar: Das stündliche Abruf-Limit der R6Data-API ist erreicht. In etwa einer Stunde erneut laden.',
+  operators: 'Operator-Statistiken konnten diesmal nicht geladen werden. Später erneut laden.',
+};
+
+/** Hinweis, welche Teile R6Data diesmal nicht liefern konnte. */
+function DataWarnings({ warnings }: { warnings?: DataWarning[] }) {
+  if (!warnings?.length) return null;
+  return (
+    <div className="message info" style={{ textAlign: 'left', margin: '0 0 16px' }} role="status">
+      {warnings.map((w) => (
+        <div key={w}>⚠️ {WARNING_TEXT[w]}</div>
+      ))}
     </div>
   );
 }
@@ -450,6 +471,20 @@ export default function PlayerProfile({
     }
     return { assists, aces, clutches, fb, fd, kpr: rounds > 0 ? kills / rounds : 0 };
   })();
+  // Texte für leere Bereiche: unterscheiden zwischen "gibt es nicht" und
+  // "R6Data konnte es diesmal nicht liefern".
+  const historyMissing = data.dataWarnings?.includes('history') ?? false;
+  const opsWarning = data.dataWarnings?.find((w) => w !== 'history');
+  const noMatchesText = historyMissing
+    ? 'Matches gerade nicht verfügbar – R6Data liefert den RP-Verlauf im Moment nicht.'
+    : 'Keine Partien in dieser Saison gefunden.';
+  const noOpsText =
+    opsWarning === 'operators-limit'
+      ? 'Operator-Daten gerade nicht verfügbar – Stundenlimit der R6Data-API erreicht.'
+      : opsWarning === 'operators'
+        ? 'Operator-Daten konnten diesmal nicht geladen werden.'
+        : 'Keine Operator-Daten verfügbar.';
+
   const statsScope = data.operatorStats?.seasonYear;
   const careerTitle =
     !statsScope || statsScope === 'all'
@@ -548,12 +583,12 @@ export default function PlayerProfile({
               </span>
             ) : null}
           </div>
-          {dataAsOf ? (
+          {dataAsOf || onRefresh ? (
             <div
               style={{ marginTop: 6, fontSize: '0.78rem', color: 'var(--text-muted)' }}
               title="Die Daten stammen von R6Data und werden dort erst beim Aufruf des Profils auf r6data.com aufgefrischt — die neuesten Matches können daher etwas später erscheinen."
             >
-              Datenstand: {dataAsOf} Uhr
+              {dataAsOf ? `Datenstand: ${dataAsOf} Uhr` : 'Datenstand: unbekannt'}
               {autoUpdating ? (
                 <span
                   title="R6Data holt gerade die neuesten Daten von Ubisoft — die Seite prüft automatisch nach und aktualisiert sich von selbst (bis zu ~70 s)."
@@ -608,6 +643,8 @@ export default function PlayerProfile({
           ) : null}
         </div>
       </div>
+
+      <DataWarnings warnings={data.dataWarnings} />
 
       {/* Navigation Tabs */}
       <div className="profile-tabs">
@@ -711,7 +748,7 @@ export default function PlayerProfile({
                 </div>
               ) : (
                 <div className="card">
-                  <p className="message info" style={{ margin: 0, textAlign: 'left' }}>Keine Operator-Daten verfügbar.</p>
+                  <p className="message info" style={{ margin: 0, textAlign: 'left' }}>{noOpsText}</p>
                 </div>
               )}
             </div>
@@ -731,7 +768,7 @@ export default function PlayerProfile({
                 </div>
               ) : (
                 <div className="card">
-                  <p className="message info" style={{ margin: 0, textAlign: 'left' }}>Keine Partien in dieser Saison gefunden.</p>
+                  <p className="message info" style={{ margin: 0, textAlign: 'left' }}>{noMatchesText}</p>
                 </div>
               )}
             </div>
@@ -748,6 +785,7 @@ export default function PlayerProfile({
             username={data.username}
             platform={data.platform}
             initial={data.operatorStats}
+            emptyText={opsWarning ? noOpsText : undefined}
             currentSeasonId={data.currentSeasonId}
           />
         </div>
@@ -780,7 +818,7 @@ export default function PlayerProfile({
             </div>
           ) : (
             <div className="card">
-              <p className="message info">Keine Operator-Daten verfügbar.</p>
+              <p className="message info">{noOpsText}</p>
             </div>
           )}
         </div>
@@ -799,7 +837,7 @@ export default function PlayerProfile({
             </div>
           ) : (
             <div className="card">
-              <p className="message info">Keine Partien in dieser Saison gefunden.</p>
+              <p className="message info">{noMatchesText}</p>
             </div>
           )}
         </div>

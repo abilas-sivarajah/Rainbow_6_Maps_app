@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { getDemoPlayer } from '@/lib/demo';
 import { getPlayerData } from '@/lib/r6';
-import { getR6DataRawDebug, hasR6DataKey, r6dataProbe } from '@/lib/r6data';
+import { getR6DataRawDebug, hasR6DataKey, isRateLimit, r6dataProbe } from '@/lib/r6data';
 import { TRACKER_ENABLED } from '@/lib/features';
 import type { Platform } from '@/lib/types';
 
@@ -82,15 +82,19 @@ export async function GET(request: Request) {
       message.includes('R6DATA_API_KEY') || message.includes('invalid API key');
     // 503 = Arenyze-Statsdienst überlastet (z. B. am Season-Start) — klar sagen.
     const isOverloaded = message.includes('HTTP 503');
+    // 429 = Stundenlimit des API-Plans ("Too many uncached players this hour").
+    const isLimited = isRateLimit(message);
     return NextResponse.json(
       {
         error: isConfig
           ? message
-          : isOverloaded
-            ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte in ein paar Minuten erneut versuchen.'
-            : 'Daten konnten nicht abgerufen werden. Eventuell ist die R6Data-API gerade nicht erreichbar.',
+          : isLimited
+            ? 'Das stündliche Abruf-Limit der R6Data-API ist erreicht. Bereits gesuchte Spieler gehen meist weiter, neue Spieler bitte später erneut versuchen.'
+            : isOverloaded
+              ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte in ein paar Minuten erneut versuchen.'
+              : 'Daten konnten nicht abgerufen werden. Eventuell ist die R6Data-API gerade nicht erreichbar.',
       },
-      { status: isConfig ? 500 : isOverloaded ? 503 : 502, ...noStore },
+      { status: isConfig ? 500 : isLimited ? 429 : isOverloaded ? 503 : 502, ...noStore },
     );
   }
 }

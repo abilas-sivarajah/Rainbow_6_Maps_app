@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { getDemoOperatorStats } from '@/lib/demo';
 import { TRACKER_ENABLED } from '@/lib/features';
 import { OPERATOR_MODE_VALUES, isValidSeasonFilter } from '@/lib/playlists';
-import { getOperatorStats, hasR6DataKey } from '@/lib/r6data';
+import { getOperatorStats, hasR6DataKey, isRateLimit } from '@/lib/r6data';
 import type { Platform } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -64,14 +64,18 @@ export async function GET(request: Request) {
     return NextResponse.json(result, { headers: { 'Cache-Control': CACHE_HEADER } });
   } catch (err) {
     console.error('[r6-tracker] operator stats failed:', err);
-    const overloaded = err instanceof Error && err.message.includes('HTTP 503');
+    const message = err instanceof Error ? err.message : String(err);
+    const overloaded = message.includes('HTTP 503');
+    const limited = isRateLimit(message);
     return NextResponse.json(
       {
-        error: overloaded
-          ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte gleich nochmal versuchen.'
-          : 'Operator-Daten konnten nicht geladen werden.',
+        error: limited
+          ? 'Das stündliche Abruf-Limit der R6Data-API ist erreicht. Bitte später erneut versuchen.'
+          : overloaded
+            ? 'Der Stats-Dienst von R6Data/Arenyze ist gerade überlastet. Bitte gleich nochmal versuchen.'
+            : 'Operator-Daten konnten nicht geladen werden.',
       },
-      { status: overloaded ? 503 : 502 },
+      { status: limited ? 429 : overloaded ? 503 : 502 },
     );
   }
 }
