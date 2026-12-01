@@ -17,12 +17,12 @@ export function StatPips({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-sm text-muted">{label}</span>
-      <div className="flex gap-1">
+      <span className="min-w-0 truncate text-sm text-muted" title={label}>{label}</span>
+      <div className="flex shrink-0 gap-1">
         {Array.from({ length: max }).map((_, i) => (
           <span
             key={i}
-            className="h-2.5 w-6 rounded-sm"
+            className="h-2.5 w-4 rounded-sm sm:w-6"
             style={{ backgroundColor: i < value ? color : "var(--color-border)" }}
           />
         ))}

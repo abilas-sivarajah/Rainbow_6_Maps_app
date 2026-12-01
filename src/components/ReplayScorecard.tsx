@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { maps } from "@/data/maps";
 
 interface PlayerStat {
   username: string;
@@ -59,9 +60,47 @@ function getOperatorSlug(name: string): string {
   if (!name) return "recruit";
   return name
     .toLowerCase()
+    .replace(/ø/g, "o") // ø zerfällt bei NFD nicht → sonst "nkk" statt "nokk"
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "") // remove accents (e.g. ø -> o, ä -> a)
     .replace(/[^a-z0-9]/g, ""); // remove spaces/special chars
+}
+
+const normalizeMapKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * r6-dissect liefert Kartennamen wie "CLUBHOUSE" oder "KAFE_DOSTOYEVSKY",
+ * unsere Bilder liegen aber unter Kurz-IDs (club, kafe …). Abgleich über ID
+ * UND vollen Namen der Kartenliste, damit Hero-Bild und Anzeigename passen.
+ */
+function resolveMap(rawName: string): { name: string; image?: string } {
+  const key = normalizeMapKey(rawName);
+  const hit = maps.find((m) => normalizeMapKey(m.id) === key || normalizeMapKey(m.name) === key);
+  if (hit) return { name: hit.name, image: hit.thumbnail };
+  // Unbekannte Karte (nicht in unserer Datenbank): Namen lesbar machen, kein Bild.
+  const pretty = rawName
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return { name: pretty || rawName };
+}
+
+/** Ersatz-Icon (Initialen) für Operator ohne Bild — eine Datei dafür gibt es nicht. */
+function opFallbackIcon(name: string): string {
+  const label = (name || "?").slice(0, 2).toUpperCase().replace(/[<>&"]/g, "");
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">` +
+    `<rect width="48" height="48" rx="8" fill="#2a3140"/>` +
+    `<text x="24" y="30" font-family="Arial" font-size="16" font-weight="bold" fill="#cbd5e1" text-anchor="middle">${label}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+/** onError: einmalig auf das Initialen-Icon wechseln (keine Fehlerschleife). */
+function onOpIconError(e: React.SyntheticEvent<HTMLImageElement>, name: string) {
+  const img = e.currentTarget;
+  if (img.dataset.fallback) return;
+  img.dataset.fallback = "1";
+  img.src = opFallbackIcon(name);
 }
 
 export function ReplayScorecard({ data }: ReplayScorecardProps) {
@@ -71,9 +110,9 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
   const round = data.rounds[selectedRoundIdx];
   if (!round) return null;
 
-  // Kartenname -> Bild-ID; Bilder liegen als /maps-img/<id>/thumbnail.avif.
-  const mapSlug = data.mapName.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const mapImage = `/maps-img/${mapSlug}/thumbnail.avif`;
+  // Kartenname -> Anzeigename + Bild (/maps-img/<id>/thumbnail.avif).
+  const mapInfo = resolveMap(data.mapName);
+  const mapBg = mapInfo.image ? `, url(${mapInfo.image})` : "";
 
   // Kill-Feed-Verb ("X eliminierte Y") passend zur aktiven Sprache.
   const killedVerb =
@@ -122,7 +161,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
       {/* Hero Overview Card */}
       <div 
         className="relative overflow-hidden rounded-2xl border border-border bg-cover bg-center p-6 md:p-8"
-        style={{ backgroundImage: `linear-gradient(to right, rgba(10, 12, 16, 0.95) 40%, rgba(10, 12, 16, 0.4)), url(${mapImage})` }}
+        style={{ backgroundImage: `linear-gradient(to right, rgba(10, 12, 16, 0.95) 40%, rgba(10, 12, 16, 0.4))${mapBg}` }}
       >
         <div className="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
@@ -136,7 +175,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
                 </span>
               )}
             </div>
-            <h2 className="mt-1 text-3xl font-black md:text-4xl">{data.mapName}</h2>
+            <h2 className="mt-1 text-3xl font-black md:text-4xl">{mapInfo.name}</h2>
             <p className="text-sm text-muted">
               {new Date(data.timestamp).toLocaleString("de-DE", {
                 dateStyle: "medium",
@@ -289,9 +328,7 @@ export function ReplayScorecard({ data }: ReplayScorecardProps) {
                             src={opIcon} 
                             alt={player.operator} 
                             className="h-8 w-8 rounded bg-surface-2 p-0.5 object-contain"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/icons/operator-recruit.png";
-                            }}
+                            onError={(e) => onOpIconError(e, player.operator)}
                           />
                           <span className="font-bold truncate max-w-[120px] md:max-w-[180px]">{player.username}</span>
                         </td>

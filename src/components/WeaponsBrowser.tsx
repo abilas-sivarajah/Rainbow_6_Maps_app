@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import type { Weapon } from "@/data/types";
 import { useLanguage } from "@/context/LanguageContext";
 import { AssetImage } from "@/components/AssetImage";
@@ -38,14 +38,23 @@ export function WeaponsBrowser() {
     return () => window.removeEventListener("popstate", checkUrl);
   }, [weapons]);
 
+  // Scrollposition der Liste, damit "Zurück" wieder an derselben Stelle landet.
+  const listScrollY = useRef<number | null>(null);
+
   const handleSelectWeapon = (w: Weapon) => {
+    listScrollY.current = window.scrollY;
     setSelectedWeaponName(w.name);
     window.history.pushState(null, "", `?name=${encodeURIComponent(w.name)}`);
+    // Detailansicht oben beginnen — sonst landet man (v. a. am Handy) mitten
+    // oder am Ende der Detailseite, wenn die Waffe weit unten in der Liste stand.
+    window.scrollTo({ top: 0 });
   };
 
   const handleBack = () => {
     setSelectedWeaponName(null);
     window.history.pushState(null, "", window.location.pathname);
+    const y = listScrollY.current;
+    if (y != null) requestAnimationFrame(() => window.scrollTo({ top: y }));
   };
 
   const selectedWeapon = useMemo(() => {

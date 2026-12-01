@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,6 +11,13 @@ import { AssetImage } from "@/components/AssetImage";
 import { OperatorAvatar, SideBadge, Tag } from "@/components/ui";
 import NewsSection from "@/components/NewsSection";
 import { NEWS_ENABLED, REPLAYS_ENABLED, TRACKER_ENABLED } from "@/lib/features";
+
+/** Tag im Jahr (UTC) — ändert sich nur einmal täglich, daher stabiler Snapshot. */
+const getDayNumber = () => {
+  const start = Date.UTC(new Date().getUTCFullYear(), 0, 0);
+  return Math.floor((Date.now() - start) / 86400000);
+};
+const subscribeNever = () => () => {};
 
 export default function Home() {
   const { operators, weapons, t } = useLanguage();
@@ -56,14 +63,15 @@ export default function Home() {
       : []),
   ];
 
-  // Operator des Tages: datumsabhängig, stabil pro Tag (nur clientseitig).
-  const [dayNumber] = useState(() => {
-    const start = Date.UTC(new Date().getUTCFullYear(), 0, 0);
-    return Math.floor((Date.now() - start) / 86400000);
-  });
-  const featured = operators.length
-    ? operators[dayNumber % operators.length]
-    : undefined;
+  // Operator des Tages: datumsabhängig, stabil pro Tag. Die Startseite wird
+  // beim Deploy statisch vorgerendert — das Datum darf deshalb NUR im Browser
+  // berechnet werden (Server-Snapshot -1), sonst weicht ab dem Folgetag das
+  // vorgerenderte HTML ab (Hydration-Fehler + zusätzliches Neurendern).
+  const dayNumber = useSyncExternalStore(subscribeNever, getDayNumber, () => -1);
+  const featured =
+    operators.length && dayNumber >= 0
+      ? operators[dayNumber % operators.length]
+      : undefined;
   const featAccent =
     featured?.side === "attacker"
       ? "var(--color-attacker)"

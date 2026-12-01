@@ -17,11 +17,20 @@ export function PwaRegister() {
           })
           .catch(() => {});
       };
-      
-      window.addEventListener("load", onLoad);
 
-      // Aktualisiere die Seite automatisch, wenn ein neuer Service Worker die Kontrolle übernimmt
+      // Falls "load" schon vorbei ist (Effekt läuft nach dem Laden), sofort registrieren.
+      if (document.readyState === "complete") onLoad();
+      else window.addEventListener("load", onLoad);
+
+      // Nur bei einem echten UPDATE neu laden: Beim allerersten Besuch gibt es
+      // noch keinen Controller — dann übernimmt der frische Service Worker per
+      // clients.claim() die Seite, und ein Reload würde Erstbesucher mitten im
+      // Tippen/Scrollen/Zoomen zurücksetzen.
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloading = false;
       const onControllerChange = () => {
+        if (!hadController || reloading) return;
+        reloading = true;
         window.location.reload();
       };
       navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);

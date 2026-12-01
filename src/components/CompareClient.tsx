@@ -128,7 +128,7 @@ export function CompareClient() {
           </div>
 
           <StatRow label={t("ops.sort.speed")} a={a.speed} b={b.speed} />
-          <StatRow label="Armor" a={a.armor} b={b.armor} />
+          <StatRow label={t("op.armor")} a={a.armor} b={b.armor} />
           <StatRow label={t("compare.health")} a={a.health} b={b.health} />
           <StatRow label={t("ops.sort.difficulty")} a={a.difficulty} b={b.difficulty} higherIsBetter={false} />
 
